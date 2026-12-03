@@ -26,6 +26,29 @@ DISC = {
     "cpa": "이 광고는 제휴(CPA) 마케팅이 포함되어 있으며, 상담·가입이 이뤄지면 운영자가 수수료를 받을 수 있습니다.",
 }
 E = lambda s: html.escape(str(s), quote=True)
+COUPANG_URL = "https://link.coupang.com/a/hsdzLh1vB6"
+HOME_DISC = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+
+
+def fill(tpl, extra=None):
+    rep = {
+        "SITE_NAME": CFG["siteName"], "SITE_SHORT": CFG["siteShort"], "SITE_URL": CFG["siteUrl"],
+        "TAGLINE": CFG["tagline"], "DESCRIPTION": CFG["description"], "KEYWORDS": ", ".join(CFG["seoKeywords"]),
+        "COUNTER_NS": CFG["counterNamespace"], "COUPANG_URL": COUPANG_URL, "DISCLOSURE": HOME_DISC,
+        "TAG_LABEL": CFG.get("tagLabel", "태그"),
+    }
+    rep.update(extra or {})
+    for k, v in rep.items():
+        tpl = tpl.replace("{{" + k + "}}", v if k.startswith("RAW_") else html.escape(str(v), quote=True))
+    return tpl
+
+
+def home_ad(ad):
+    return (f'<aside class="ad" aria-label="광고"><a href="{COUPANG_URL}" target="_blank" rel="sponsored noopener noreferrer nofollow">'
+            f'<span class="ad-emoji" aria-hidden="true">{html.escape(ad["emoji"])}</span><span class="ad-body"><span class="ad-top"><span class="ad-label">광고</span>'
+            f'<b>{html.escape(ad["title"])}</b></span><span class="ad-copy">{html.escape(ad["copy"])}</span><span class="ad-cta">{html.escape(ad["cta"])} →</span></span></a>'
+            f'<p class="ad-disc">{HOME_DISC}</p></aside>')
+
 
 
 # ---------- 공통 ----------
@@ -130,17 +153,11 @@ def ad_pair(section, key, model=""):
 
 
 # ---------- 레이아웃 ----------
-def menu(active=""):
-    items = [("/", "홈", "home")] + [(f"/section/{s['key']}", s["label"], s["key"]) for s in CFG["sections"]] + [("/briefing", "오늘의 브리핑", "brief"), ("/about", "운영 원칙", "about")]
-    return '<nav class="menu" aria-label="섹션">' + "".join(f'<a href="{h}"{' class="on"' if k == active else ""}>{E(t)}</a>' for h, t, k in items) + "</nav>"
-
-
 def chrome_top(active=""):
-    return (f'<div class="bar"><div class="wrap bar-in"><span id="today">{date_text()}</span><span class="kind">{E(CFG["outletKind"])}</span></div></div>'
-            '<header class="mast"><div class="signal" role="img" aria-label="신호등: 초록 볼 만함, 노랑 요약으로 충분, 빨강 건너뛰어도 됨">'
-            '<a class="lamp green" href="/#col-green" data-go="green" aria-label="볼 만함"><i></i></a>'
-            '<a class="lamp yellow" href="/#col-yellow" data-go="yellow" aria-label="요약으로 충분"><i></i></a>'
-            '<a class="lamp red" href="/#col-red" data-go="red" aria-label="건너뛰어도 됨"><i></i></a></div></header>' + menu(active))
+    return ('<header class="top"><div class="signal" role="img" aria-label="신호등: 초록 볼 만함, 노랑 요약으로 충분, 빨강 건너뛰어도 됨">'
+            '<a class="lamp green" href="/" aria-label="볼 만함"><i></i></a>'
+            '<a class="lamp yellow" href="/" aria-label="요약으로 충분"><i></i></a>'
+            '<a class="lamp red" href="/" aria-label="건너뛰어도 됨"><i></i></a></div></header>')
 
 
 def cross_links(key):
@@ -161,7 +178,7 @@ def footer(extra=""):
             f'<p class="disc"><b>{E(NAME)}</b>은 AI(Gemini)가 유튜브 영상을 읽고 기사 형식으로 정리하는 <b>{E(CFG["outletKind"])}</b>입니다. 언론사가 아니며 특정 언론사와 관련이 없습니다. '
             '기사는 AI가 작성하므로 틀릴 수 있고, 판단 전에 원본 영상을 확인해 주세요. 영상과 그 권리는 각 채널에 있습니다.</p>'
             '<p class="disc">이 사이트에는 쿠팡 파트너스와 제휴(CPA) 광고가 포함되어 있으며, 링크를 통해 구매·상담이 이뤄지면 운영자가 수수료를 받을 수 있습니다. 광고에는 「광고」 표시를 했습니다.</p>'
-            '<p class="links"><a href="/about">운영 원칙</a> · <a href="/briefing">오늘의 브리핑</a> · <span>나두 — 나의 모든 일상을 AI와 함께</span> <span id="visits" class="visits" aria-label="방문자">👁</span></p>'
+            '<p class="links"><a href="/about">운영 원칙</a> · <span>나두 — 나의 모든 일상을 AI와 함께</span></p>'
             '</div></footer>')
 
 
@@ -187,10 +204,8 @@ def page(title, desc, path, body, active="", og="website", extra_head="", jsonld
 <meta property="og:url" content="{E(url)}">
 {img}
 <meta name="twitter:card" content="{'summary_large_image' if image else 'summary'}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
 <link rel="stylesheet" href="/style.css">
 {extra_head}{ld}
 </head>
@@ -351,7 +366,12 @@ def build(items, state, briefings=None):
     arr = sorted((norm(x) for x in items), key=lambda x: x["addedAt"], reverse=True)
     size = CFG["limits"]["chunkSize"]
 
-    put("index.html", home(arr, briefings, size))
+    ads = CFG.get("ads") or []
+    if ads:
+        raw1, raw2 = home_ad(ads[0]), home_ad(ads[1 % len(ads)])
+    else:
+        raw1, raw2 = "", ""
+    put("index.html", fill((tpl_dir / "index.html").read_text(encoding="utf-8"), {"RAW_AD1": raw1, "RAW_AD2": raw2}))
     put("about.html", about_page())
     put("briefing.html", briefing_index(briefings))
     for s in CFG["sections"]:
@@ -379,9 +399,10 @@ def build(items, state, briefings=None):
     data = SITE / "data"
     if data.exists():
         shutil.rmtree(data)
+    keep_keys = ("id", "title", "headline", "lead", "channel", "published", "addedAt", "duration", "light", "reason", "points", "slug", "url", "section")
     chunks, counts = {}, {}
     for L in LIGHTS:
-        xs = [{"u": x["url"], "h": x["headline"], "s": x["section"], "t": short(x["addedAt"]), "l": x["light"]} for x in arr if x["light"] == L]
+        xs = [{k: x.get(k) for k in keep_keys} for x in arr if x["light"] == L]
         counts[L] = len(xs)
         n = max(1, (len(xs) + size - 1) // size)
         chunks[L] = n
