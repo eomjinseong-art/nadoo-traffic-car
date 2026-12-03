@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} 요약 · {{LIGHT_LABEL}} | {{SITE_NAME}}</title>
+<meta name="description" content="{{META_DESC}}">
+<link rel="canonical" href="{{SITE_URL}}/v/{{VID}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{TITLE}} — {{LIGHT_LABEL}}">
+<meta property="og:description" content="{{META_DESC}}">
+<meta property="og:image" content="{{THUMB}}">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="item-page">
+<header class="top"><div class="brand"><a href="/" class="logo"><span class="mark" aria-hidden="true"></span><span><b>{{SITE_NAME}}</b><small>NADOO TRAFFIC LIGHT</small></span></a></div></header>
+<main class="wrap">
+  <p class="crumb"><a href="/">← 신호등 보드로</a></p>
+  <article class="detail {{LIGHT}}">
+    <p class="verdict"><i class="dot {{LIGHT}}"></i>{{LIGHT_LABEL}} · {{REASON}}</p>
+    <h1>{{TITLE}}</h1>
+    <p class="by">{{CHANNEL}} · {{PUBLISHED}}</p>
+    <div class="pl-frame"><iframe src="https://www.youtube-nocookie.com/embed/{{VID}}" title="{{TITLE}}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="conclusion"><b>결론</b> {{CONCLUSION}}</p>
+    <ul class="points">{{RAW_POINTS}}</ul>
+    <p class="tags">{{RAW_TAGS}}</p>
+    {{RAW_NOTE}}
+    <p><a class="yt" href="https://www.youtube.com/watch?v={{VID}}" target="_blank" rel="noopener">YouTube에서 보기 ↗</a></p>
+  </article>
+  {{RAW_AD}}
+</main>
+<footer class="foot"><div class="wrap"><p><b>{{SITE_NAME}}</b> · 나두 — 나의 모든 일상을 AI와 함께. 요약과 판정은 AI가 만든 참고용이에요.</p></div></footer>
+</body>
+</html>

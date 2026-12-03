@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nadoo-traffic-car.vercel.app/sitemap.xml
