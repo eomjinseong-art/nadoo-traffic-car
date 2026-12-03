@@ -32,7 +32,7 @@ HOME_DISC = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에
 
 TOPIC = CFG.get("topicName", "자동차")
 BRIEF = f"오늘의 {TOPIC} 브리핑"
-_ALLADS = (CFG.get("homeColumnAds") or []) + [a for k, v in CFG["monetization"].items() if k != "plan" for a in v]
+_ALLADS = (CFG.get("homeColumnAds") or []) + [a for k, v in CFG["monetization"].items() if isinstance(v, list) for a in v]
 AD_KINDS = "쿠팡 파트너스와 제휴(CPA)" if any(a.get("type") == "cpa" for a in _ALLADS) else "쿠팡 파트너스"
 
 
