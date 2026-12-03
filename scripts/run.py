@@ -183,16 +183,17 @@ def prompt(it, mode):
         f"주제: {CFG['promptTopic']}. 입력: {src}.",
         "문체는 자연스러운 기사체(~했다, ~이다). 입력이 영어여도 한국어로.",
         "영상 속 문장을 그대로 옮기지 말고 네 말로 풀어 써(따옴표 인용은 짧은 어구 하나까지만). 입력에 없는 내용·수치·이름은 절대 지어내지 마.",
-        "headline: 40자 안팎 기사 제목. 차종 포함, 낚시·과장 금지.",
+        f"headline: 40자 안팎 기사 제목. {CFG.get('headlineRule', '핵심 대상 포함')}, 낚시·과장 금지.",
         "lead: 핵심을 담은 한 문장(90자 이내).",
         "body: 짧은 문단 3~4개, 문단마다 2~3문장. 숫자·가격·제원·이름은 살려.",
         f"section: {'/'.join(SECTIONS)} 중 하나.",
         f"tags: 기사에 나오는 {CFG['tagLabel']} 1~4개 ({CFG['tagHint']}). 없으면 브랜드 하나.",
-        "slug: 영문 소문자 kebab-case 3~6단어, 브랜드·모델 포함(예: hyundai-ioniq-9-range-test), ASCII만.",
+        f"slug: 영문 소문자 kebab-case 3~6단어, 핵심 대상 포함(예: {CFG.get('slugExample', 'topic-news-summary')}), ASCII만.",
         "light 판정 기준(신호등 for YouTube와 동일):",
-        "- green = 볼 만함: 영상을 직접 볼 가치가 있음 (실제 시승·측정·비교·데이터·전문 분석 등 알찬 정보).",
+        f"- green = 볼 만함: 영상을 직접 볼 가치가 있음 ({CFG['verdictGreen']}).",
         "- yellow = 요약으로 충분: 정보는 있지만 이 기사로 충분하거나, 군더더기·잡담이 섞임.",
-        "- red = 건너뛰어도 됨: 낚시 제목, 광고·협찬 위주, 알맹이 없음, 이미 아는 내용 반복.",
+        f"- red = 건너뛰어도 됨: {CFG['verdictRed']}.",
+        *CFG.get("promptExtra", []),
         "reason: 판정 이유 한 줄(40자 안팎).",
         "출처 표기·면책 문구는 쓰지 마(사이트가 따로 붙임)." + (" 제목·설명만으로는 확신하기 어려우니 보수적으로 쓰고, 정보가 부족하면 yellow로." if mode == "meta" else ""),
         "",
@@ -247,7 +248,7 @@ def clean(res, it=None):
             tags.append(t[:30])
     sec = res.get("section") if res.get("section") in SECTIONS else "기타"
     return {"light": light, "reason": str(res.get("reason", "")).strip()[:120], "headline": head, "lead": lead, "body": body,
-            "section": sec, "tags": tags[:4], "slug": slugify(res.get("slug", "")) or slugify(head) or "car-news",
+            "section": sec, "tags": tags[:4], "slug": slugify(res.get("slug", "")) or slugify(head) or CFG.get("fallbackSlug", "news"),
             "conclusion": lead, "points": [], "articleAt": NOW.isoformat(timespec="seconds")}
 
 
@@ -263,11 +264,12 @@ def make_briefing(items, briefings, key):
     day_items = sorted(day_items, key=lambda x: x.get("views", 0), reverse=True)[:12]
     if len(day_items) < 2:
         return "few"
-    memo = "\n".join(f"{i + 1}. [{x.get('section', '')}] {x['headline']} — {x['lead']} (차종: {', '.join(x.get('tags', []))})" for i, x in enumerate(day_items))
+    memo = "\n".join(f"{i + 1}. [{x.get('section', '')}] {x['headline']} — {x['lead']} ({CFG.get('tagLabel', '태그')}: {', '.join(x.get('tags', []))})" for i, x in enumerate(day_items))
     ptxt = "\n".join([
-        f"너는 {CFG['outletKind']}의 편집자야. 오늘 '볼 만함(초록)'으로 판정한 자동차 기사들을 묶어 '오늘의 자동차 브리핑' 기사를 써.",
+        f"너는 {CFG['outletKind']}의 편집자야. 오늘 '볼 만함(초록)'으로 판정한 {CFG.get('topicName', '자동차')} 기사들을 묶어 '오늘의 {CFG.get('topicName', '자동차')} 브리핑' 기사를 써.",
         "문체는 기사체(~했다, ~이다). 각 기사를 네 말로 요약하고, 입력에 없는 내용은 지어내지 마.",
-        "headline: 40자 안팎('오늘의 자동차 브리핑' 문구는 넣지 마). lead: 한 문장(100자 이내). body: 짧은 문단 3~5개(전기차·신차·시승기 등 흐름별로 묶어서).",
+        f"headline: 40자 안팎('오늘의 {CFG.get('topicName', '자동차')} 브리핑' 문구는 넣지 마). lead: 한 문장(100자 이내). body: 짧은 문단 3~5개({CFG.get('briefFlow', '주제')}별로 묶어서).",
+        *CFG.get("promptExtra", []),
         "출처 표기·면책 문구는 쓰지 마(사이트가 따로 붙임).",
         "", "오늘의 초록 기사:", memo,
     ])

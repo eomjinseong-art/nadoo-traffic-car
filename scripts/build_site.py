@@ -30,6 +30,24 @@ COUPANG_URL = "https://link.coupang.com/a/hsdzLh1vB6"
 HOME_DISC = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
 
+TOPIC = CFG.get("topicName", "자동차")
+BRIEF = f"오늘의 {TOPIC} 브리핑"
+_ALLADS = (CFG.get("homeColumnAds") or []) + [a for k, v in CFG["monetization"].items() if k != "plan" for a in v]
+AD_KINDS = "쿠팡 파트너스와 제휴(CPA)" if any(a.get("type") == "cpa" for a in _ALLADS) else "쿠팡 파트너스"
+
+
+def net_nav():
+    net = CFG.get("network") or []
+    if not net:
+        return ""
+    return ('<nav class="net" aria-label="나두 신호등 사이트">' + "".join(
+        f'<a href="{E(n["url"])}"' + (' class="on" aria-current="page"' if n["id"] == CFG["id"] else "") + f'>{E(n["label"])}</a>' for n in net) + "</nav>")
+
+
+def notice():
+    return f'<p class="notice">{CFG["homeNotice"]}</p>' if CFG.get("homeNotice") else ""
+
+
 def fill(tpl, extra=None):
     rep = {
         "SITE_NAME": CFG["siteName"], "SITE_SHORT": CFG["siteShort"], "SITE_URL": CFG["siteUrl"],
@@ -37,6 +55,7 @@ def fill(tpl, extra=None):
         "COUNTER_NS": CFG["counterNamespace"], "COUPANG_URL": COUPANG_URL, "DISCLOSURE": HOME_DISC,
         "TAG_LABEL": CFG.get("tagLabel", "태그"),
         "GSC_TOKEN": CFG.get("googleSiteVerification", ""),
+        "RAW_NET": net_nav(), "RAW_NOTICE": notice(),
     }
     rep.update(extra or {})
     for k, v in rep.items():
@@ -84,24 +103,19 @@ def date_text(d=None):
 
 def guess_section(it):
     t = f"{it.get('title', '')} {' '.join(it.get('tags', []))}".lower()
-    if re.search(r"중고|used", t):
-        return "중고차"
-    if re.search(r"전기|\bev\b|테슬라|tesla|아이오닉|ioniq|byd|rivian|electric|phev", t):
-        return "전기차"
-    if re.search(r"시승|리뷰|review|drive|test|비교", t):
-        return "시승기"
-    if re.search(r"신차|공개|출시|new|2026|2027|풀체인지|unveil", t):
-        return "신차"
-    return "기타"
+    for pat, label in CFG.get("guessRules", []):
+        if re.search(pat, t):
+            return label
+    return CFG["sections"][-1]["label"]
 
 
 def norm(it):
     """기사 형식 전의 옛 요약도 같은 모양으로."""
     sec = it.get("section") if it.get("section") in SEC else guess_section(it)
-    slug = it.get("slug") or "-".join(re.findall(r"[a-z0-9]+", it.get("title", "").lower())[:6]) or "car-news"
+    slug = it.get("slug") or "-".join(re.findall(r"[a-z0-9]+", it.get("title", "").lower())[:6]) or CFG.get("fallbackSlug", "news")
     slug = re.sub(r"[^a-z0-9-]+", "", slug)[:60].strip("-")
     if not re.search(r"[a-z]{3}", slug):
-        slug = "car-news"
+        slug = CFG.get("fallbackSlug", "news")
     o = dict(it)
     o.update({
         "headline": it.get("headline") or it.get("title", ""),
@@ -120,7 +134,7 @@ def pick(seq, key):
 
 
 def ad_card(ad, model=""):
-    title = ad["title"].replace("{model}", model) if model else ad["title"].replace("{model} ", "").replace("{model}", "신차")
+    title = ad["title"].replace("{model}", model) if model else ad["title"].replace("{model} ", "").replace("{model}", CFG.get("adModelFallback", ""))
     days = f' data-days="{",".join(map(str, ad["days"]))}"' if ad.get("days") else ""
     return (f'<aside class="ad" aria-label="광고"{days}><a href="{E(ad["url"])}" target="_blank" rel="sponsored noopener noreferrer nofollow">'
             f'<span class="ad-emoji" aria-hidden="true">{E(ad["emoji"])}</span><span class="ad-body"><span class="ad-top"><span class="ad-label">광고</span>'
@@ -131,12 +145,11 @@ def ad_card(ad, model=""):
 def group_ads(name, key, model):
     m = CFG["monetization"]
     cand = [a for a in m.get(name, []) if a.get("url")]
-    if name == "tire":  # 계절 한정 상품은 철이 아니면 제외
-        mon = dt.datetime.now(KST).month
-        cand = [a for a in cand if not a.get("months") or mon in a["months"]] or cand[:1]
+    mon = dt.datetime.now(KST).month  # 계절 한정 상품은 철이 아니면 제외
+    cand = [a for a in cand if not a.get("months") or mon in a["months"]] or cand[:1]
     if not cand:
         return ""
-    if name == "rent":  # 요일별 모집 제한이 있어 후보를 모두 싣고 app.js가 오늘 가능한 것 하나만 보임
+    if any(a.get("days") for a in cand):  # 요일별 모집 제한이 있어 후보를 모두 싣고 app.js가 오늘 가능한 것 하나만 보임
         return '<div class="ad-slot" data-pick="' + E(key) + '">' + "".join(ad_card(a, model) for a in cand) + "</div>"
     return ad_card(pick(cand, key), model)
 
@@ -178,7 +191,7 @@ def footer(extra=""):
     return ('<footer class="foot"><div class="wrap">' + extra +
             f'<p class="disc"><b>{E(NAME)}</b>은 AI(Gemini)가 유튜브 영상을 읽고 기사 형식으로 정리하는 <b>{E(CFG["outletKind"])}</b>입니다. 언론사가 아니며 특정 언론사와 관련이 없습니다. '
             '기사는 AI가 작성하므로 틀릴 수 있고, 판단 전에 원본 영상을 확인해 주세요. 영상과 그 권리는 각 채널에 있습니다.</p>'
-            '<p class="disc">이 사이트에는 쿠팡 파트너스와 제휴(CPA) 광고가 포함되어 있으며, 링크를 통해 구매·상담이 이뤄지면 운영자가 수수료를 받을 수 있습니다. 광고에는 「광고」 표시를 했습니다.</p>'
+            f'<p class="disc">이 사이트에는 {AD_KINDS} 광고가 포함되어 있으며, 링크를 통해 구매·상담이 이뤄지면 운영자가 수수료를 받을 수 있습니다. 광고에는 「광고」 표시를 했습니다.</p>'
             '<p class="links"><a href="/about">운영 원칙</a> · <span>나두 — 나의 모든 일상을 AI와 함께</span></p>'
             '</div></footer>')
 
@@ -212,7 +225,9 @@ def page(title, desc, path, body, active="", og="website", extra_head="", jsonld
 {extra_head}{ld}
 </head>
 <body>
+{net_nav()}
 {chrome_top(active)}
+{notice()}
 {body}
 <script>window.__NS = "{E(CFG["counterNamespace"])}"; window.__HOST = "{E(BASE)}";</script>
 <script src="/app.js" defer></script>
@@ -247,7 +262,7 @@ def home(arr, briefings, size):
     brief = ""
     if briefings:
         b = briefings[0]
-        brief = f'<p class="brief-strip"><b>오늘의 자동차 브리핑</b> <a href="/briefing/{b["date"]}">{E(b["headline"])} →</a></p>'
+        brief = f'<p class="brief-strip"><b>{BRIEF}</b> <a href="/briefing/{b["date"]}">{E(b["headline"])} →</a></p>'
     cols = ""
     for L in LIGHTS:
         xs = [x for x in arr if x["light"] == L]
@@ -277,7 +292,7 @@ def article(it, arr, tpl_related):
     pub, mod = it["addedAt"], it.get("articleAt") or it["addedAt"]
     related = [x for x in arr if x["id"] != pid and x["section"] == it["section"]][:5] or [x for x in arr if x["id"] != pid][:5]
     rel = '<section class="related"><h2>같은 섹션의 다른 기사</h2><ul class="list">' + "".join(hl(x) for x in related) + "</ul></section>" if related else ""
-    models = f'<p class="models"><b>관련 차종</b> {" · ".join(E(t) for t in it.get("tags", []))}</p>' if it.get("tags") else ""
+    models = f'<p class="models"><b>관련 {E(CFG.get('tagLabel', '태그'))}</b> {" · ".join(E(t) for t in it.get("tags", []))}</p>' if it.get("tags") else ""
     watch = f"https://www.youtube.com/watch?v={vid}"
     body = f'''<main class="wrap art-wrap"><article class="art {it["light"]}">
 <p class="crumb"><a href="/">홈</a> › <a href="/section/{it["skey"]}">{E(it["section"])}</a></p>
@@ -308,18 +323,18 @@ def section_page(s, arr):
     lis = "".join(hl(x, True) for x in xs) or '<li class="empty">아직 이 섹션 기사가 없어요.</li>'
     a1, a2 = ad_pair(s["label"], "sec" + s["key"])
     body = f'<main class="wrap list-wrap"><h1 class="sec-h">{E(s["label"])}</h1><ul class="list">{lis}</ul>{a1}{cross_links("sec" + s["key"])}</main>' + footer(a2)
-    return page(f"{s['label']} 자동차 영상 요약 | {NAME}", f"{s['label']} 관련 자동차 유튜브 영상을 AI가 기사 형식으로 요약했어요.", f"/section/{s['key']}", body, s["key"])
+    return page(f"{s['label']} {TOPIC} 영상 요약 | {NAME}", f"{s['label']} 관련 {TOPIC} 유튜브 영상을 AI가 기사 형식으로 요약했어요.", f"/section/{s['key']}", body, s["key"])
 
 
 def briefing_page(b, byid):
     picks = [byid[i] for i in b["ids"] if i in byid]
     plist = '<section class="related"><h2>오늘의 초록 기사</h2><ul class="list">' + "".join(hl(x, True) for x in picks) + "</ul></section>" if picks else ""
-    a1, a2 = ad_pair("신차", "brief" + b["date"])
+    a1, a2 = ad_pair("home", "brief" + b["date"])
     paras = [f"<p>{E(p)}</p>" for p in b["body"]]
     cut = min(2, len(paras))
     d = dt.date.fromisoformat(b["date"])
     body = f'''<main class="wrap art-wrap"><article class="art green"><p class="crumb"><a href="/">홈</a> › <a href="/briefing">오늘의 브리핑</a></p>
-<p class="verdict"><i class="dot green"></i><b>오늘의 자동차 브리핑</b><span>{d.year}년 {d.month}월 {d.day}일 {WEEK[d.weekday()]}요일</span></p>
+<p class="verdict"><i class="dot green"></i><b>{BRIEF}</b><span>{d.year}년 {d.month}월 {d.day}일 {WEEK[d.weekday()]}요일</span></p>
 <h1>{E(b["headline"])}</h1><p class="lead">{E(b["lead"])}</p>
 <p class="byline"><time datetime="{kst(b["at"]).isoformat(timespec="seconds")}">{longt(b["at"])}</time> · AI 영상 요약 기사</p>
 <div class="txt">{"".join(paras[:cut])}{a1}{"".join(paras[cut:])}</div>{a2}</article>{plist}{cross_links("brief" + b["date"])}</main>''' + footer()
@@ -330,8 +345,8 @@ def briefing_page(b, byid):
 
 def briefing_index(briefings):
     lis = "".join(f'<li class="hl green"><i class="dot green"></i><div><a href="/briefing/{b["date"]}">{E(b["headline"])}</a><p class="lead-s">{E(b["lead"])}</p><span class="meta">{b["date"]}</span></div></li>' for b in briefings) or '<li class="empty">첫 브리핑은 오늘 저녁 21시 이후에 올라와요.</li>'
-    body = f'<main class="wrap list-wrap"><h1 class="sec-h">오늘의 자동차 브리핑</h1><p class="desc">하루 한 번, 그날 초록(볼 만함)으로 판정한 영상 기사를 묶어 정리해요.</p><ul class="list">{lis}</ul></main>' + footer()
-    return page(f"오늘의 자동차 브리핑 | {NAME}", "하루 한 번, 그날 볼 만한 자동차 유튜브 영상을 AI가 묶어 정리합니다.", "/briefing", body, "brief")
+    body = f'<main class="wrap list-wrap"><h1 class="sec-h">{BRIEF}</h1><p class="desc">하루 한 번, 그날 초록(볼 만함)으로 판정한 영상 기사를 묶어 정리해요.</p><ul class="list">{lis}</ul></main>' + footer()
+    return page(f"{BRIEF} | {NAME}", f"하루 한 번, 그날 볼 만한 {TOPIC} 유튜브 영상을 AI가 묶어 정리합니다.", "/briefing", body, "brief")
 
 
 def about_page():
@@ -339,19 +354,19 @@ def about_page():
     body = f'''<main class="wrap art-wrap"><article class="art about"><h1>운영 원칙</h1>
 <p class="lead">{E(NAME)}은 {E(CFG["outletKind"])}입니다. 사람이 쓴 기사가 아니라, AI가 공개된 유튜브 영상을 읽고 기사 형식으로 정리한 글을 모아 보여 드립니다.</p>
 <h2>우리는 무엇인가요</h2>
-<p>자동차 유튜브 영상이 볼 만한지 먼저 알려 드리는 서비스입니다. 언론사가 아니며, 특정 언론사·방송사와 관련이 없습니다. 기사처럼 보이도록 제목·리드·본문 형식을 쓰지만 취재나 검증을 거친 보도가 아니라 영상 내용의 요약입니다.</p>
+<p>{E(TOPIC)} 유튜브 영상이 볼 만한지 먼저 알려 드리는 서비스입니다. 언론사가 아니며, 특정 언론사·방송사와 관련이 없습니다. 기사처럼 보이도록 제목·리드·본문 형식을 쓰지만 취재나 검증을 거친 보도가 아니라 영상 내용의 요약입니다.</p>
 <h2>어떻게 만드나요</h2>
-<ul><li>자동차 채널의 새 영상을 {L["lookbackHours"]}시간 이내 것만 모아, 쇼츠·라이브·조회수가 너무 낮은 영상은 제외합니다.</li>
+<ul><li>{E(TOPIC)} 채널의 새 영상을 {L["lookbackHours"]}시간 이내 것만 모아, 쇼츠·라이브·조회수가 너무 낮은 영상은 제외합니다.</li>
 <li>영상 자막을 읽어 요약하고, 자막을 못 받으면 영상 앞부분이나 제목·설명으로 요약합니다. AI(Gemini)가 작성합니다.</li>
 <li>영상 속 문장을 길게 옮기지 않고 AI가 자기 말로 풀어 쓰며, 모든 글에 <b>출처: 채널 이름과 원본 영상 링크</b>를 답니다. 기사 안에서 영상을 바로 볼 수 있습니다.</li>
-<li>하루 한 번 그날의 초록 기사를 묶어 ‘오늘의 자동차 브리핑’을 씁니다.</li></ul>
+<li>하루 한 번 그날의 초록 기사를 묶어 ‘{E(BRIEF)}’을 씁니다.</li></ul>
 <h2>신호등 판정 기준</h2>
-<ul><li><b>초록 · 볼 만함</b> 영상을 직접 볼 가치가 있습니다. 실제 시승·측정·비교·데이터 같은 알찬 정보가 있어요.</li>
+<ul><li><b>초록 · 볼 만함</b> 영상을 직접 볼 가치가 있습니다. {E(CFG.get('aboutGreen', '알찬 정보가 있어요.'))}</li>
 <li><b>노랑 · 요약으로 충분</b> 정보는 있지만 기사 정도로 충분하거나 잡담이 섞여 있어요.</li>
-<li><b>빨강 · 건너뛰어도 됨</b> 낚시 제목, 광고·협찬 위주, 알맹이가 없는 영상이에요.</li></ul>
+<li><b>빨강 · 건너뛰어도 됨</b> {E(CFG.get('aboutRed', '낚시 제목, 광고·협찬 위주, 알맹이가 없는 영상이에요.'))}</li></ul>{('<p><b>' + E(CFG['aboutExtra']) + '</b></p>') if CFG.get('aboutExtra') else ''}
 <p>판정은 AI의 참고용 의견입니다. 틀릴 수 있으니 중요한 결정 전에는 원본 영상과 공식 자료를 확인해 주세요.</p>
 <h2>광고와 제휴</h2>
-<p>이 사이트에는 쿠팡 파트너스와 제휴(CPA) 광고가 있습니다. 링크를 통해 구매하거나 상담이 이뤄지면 운영자가 수수료를 받을 수 있고, 이용자가 내는 금액은 달라지지 않습니다. 광고에는 「광고」 표시와 고지 문구를 붙이며, 광고 여부가 신호등 판정이나 기사 내용에 영향을 주지 않습니다.</p>
+<p>이 사이트에는 {AD_KINDS} 광고가 있습니다. 링크를 통해 구매하거나 상담이 이뤄지면 운영자가 수수료를 받을 수 있고, 이용자가 내는 금액은 달라지지 않습니다. 광고에는 「광고」 표시와 고지 문구를 붙이며, 광고 여부가 신호등 판정이나 기사 내용에 영향을 주지 않습니다.</p>
 <h2>저작권·정정·삭제</h2>
 <p>영상·썸네일의 권리는 각 채널에 있습니다. 채널 운영자가 요약 게재 중단을 원하거나 잘못된 내용을 발견하면 <a href="{E(CFG["contactUrl"])}" target="_blank" rel="noopener">나두 링크 허브</a>를 통해 알려 주세요. 확인 후 정정하거나 내리겠습니다.</p>
 <p>나두 — 나의 모든 일상을 AI와 함께.</p></article></main>''' + footer()
@@ -360,7 +375,7 @@ def about_page():
 
 # ---------- 빌드 ----------
 def build(items, state, briefings=None):
-    briefings = [dict(b, headline=re.sub(r"^오늘의 자동차 브리핑[:\s\-]*", "", b["headline"]) or b["headline"]) for b in (briefings or [])]
+    briefings = [dict(b, headline=re.sub(r"^" + re.escape(BRIEF) + r"[:\s\-]*", "", b["headline"]) or b["headline"]) for b in (briefings or [])]
     tpl_dir = ROOT / "templates"
     SITE.mkdir(exist_ok=True)
     for name in ("app.js", "style.css", "favicon.svg"):

@@ -32,10 +32,10 @@
     "minViews": 300,
     "maxPerRun": 5,
     "dailyCap": 50,
-    "videoFallbackPerRun": 4,
-    "videoFallbackPerDay": 40,
+    "videoFallbackPerRun": 3,
+    "videoFallbackPerDay": 20,
     "videoMaxMinutes": 60,
-    "videoClipSeconds": 600,
+    "videoClipSeconds": 300,
     "transcriptMaxChars": 30000,
     "retentionDays": 30,
     "maxItems": 3000,
@@ -869,5 +869,59 @@
       "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
       "source": "쿠팡 파트너스"
     }
+  ],
+  "topicName": "자동차",
+  "network": [
+    {
+      "id": "car",
+      "label": "자동차",
+      "url": "https://nadoo-traffic-car.vercel.app/"
+    },
+    {
+      "id": "ai",
+      "label": "AI툴",
+      "url": "https://nadoo-traffic-ai.vercel.app/"
+    },
+    {
+      "id": "realestate",
+      "label": "부동산",
+      "url": "https://nadoo-traffic-realestate.vercel.app/"
+    },
+    {
+      "id": "coin",
+      "label": "코인",
+      "url": "https://nadoo-traffic-coin.vercel.app/"
+    },
+    {
+      "id": "it",
+      "label": "IT리뷰",
+      "url": "https://nadoo-traffic-it.vercel.app/"
+    }
+  ],
+  "headlineRule": "차종 포함",
+  "slugExample": "hyundai-ioniq-9-range-test",
+  "verdictGreen": "실제 시승·측정·비교·데이터·전문 분석 등 알찬 정보",
+  "verdictRed": "낚시 제목, 광고·협찬 위주, 알맹이 없음, 이미 아는 내용 반복",
+  "aboutGreen": "실제 시승·측정·비교·데이터 같은 알찬 정보가 있어요.",
+  "briefFlow": "전기차·신차·시승기 등 흐름",
+  "fallbackSlug": "car-news",
+  "adModelFallback": "신차",
+  "guessRules": [
+    [
+      "중고|used",
+      "중고차"
+    ],
+    [
+      "전기|\\bev\\b|테슬라|tesla|아이오닉|ioniq|byd|rivian|electric|phev",
+      "전기차"
+    ],
+    [
+      "시승|리뷰|review|drive|test|비교",
+      "시승기"
+    ],
+    [
+      "신차|공개|출시|new|2026|2027|풀체인지|unveil",
+      "신차"
+    ]
   ]
 }
