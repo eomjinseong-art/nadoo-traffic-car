@@ -154,42 +154,56 @@ def transcript(vid, lang):
 
 
 # ---------- Gemini ----------
+SECTIONS = [x["label"] for x in CFG["sections"]]
 SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "light": {"type": "STRING", "enum": ["green", "yellow", "red"]},
         "reason": {"type": "STRING"},
-        "conclusion": {"type": "STRING"},
-        "points": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "headline": {"type": "STRING"},
+        "lead": {"type": "STRING"},
+        "body": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "section": {"type": "STRING", "enum": SECTIONS},
         "tags": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "slug": {"type": "STRING"},
     },
-    "required": ["light", "reason", "conclusion", "points", "tags"],
+    "required": ["light", "reason", "headline", "lead", "body", "section", "tags", "slug"],
+}
+BRIEF_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {"headline": {"type": "STRING"}, "lead": {"type": "STRING"}, "body": {"type": "ARRAY", "items": {"type": "STRING"}}},
+    "required": ["headline", "lead", "body"],
 }
 
 
 def prompt(it, mode):
-    src = {"transcript": "영상 자막([분:초] 표시)", "video": "영상 자체(앞부분 일부)", "meta": "제목과 설명만(자막 없음)"}[mode]
+    src = {"transcript": "영상 자막([분:초] 표시)", "video": "영상 자체(앞부분 일부)", "meta": "제목과 설명만(자막 없음)", "summary": "기존 요약 메모(영상 요약본)"}[mode]
     return "\n".join([
-        "너는 유튜브 영상 요약가야. 목표는 시청자의 시간을 아끼는 것.",
+        f"너는 {CFG['outletKind']}의 기자야. 유튜브 영상 내용을 한국어 뉴스 기사로 다시 써.",
         f"주제: {CFG['promptTopic']}. 입력: {src}.",
-        "모든 내용은 자연스러운 한국어로 써. 입력이 영어여도 한국어로.",
+        "문체는 자연스러운 기사체(~했다, ~이다). 입력이 영어여도 한국어로.",
+        "영상 속 문장을 그대로 옮기지 말고 네 말로 풀어 써(따옴표 인용은 짧은 어구 하나까지만). 입력에 없는 내용·수치·이름은 절대 지어내지 마.",
+        "headline: 40자 안팎 기사 제목. 차종 포함, 낚시·과장 금지.",
+        "lead: 핵심을 담은 한 문장(90자 이내).",
+        "body: 짧은 문단 3~4개, 문단마다 2~3문장. 숫자·가격·제원·이름은 살려.",
+        f"section: {'/'.join(SECTIONS)} 중 하나.",
+        f"tags: 기사에 나오는 {CFG['tagLabel']} 1~4개 ({CFG['tagHint']}). 없으면 브랜드 하나.",
+        "slug: 영문 소문자 kebab-case 3~6단어, 브랜드·모델 포함(예: hyundai-ioniq-9-range-test), ASCII만.",
         "light 판정 기준(신호등 for YouTube와 동일):",
         "- green = 볼 만함: 영상을 직접 볼 가치가 있음 (실제 시승·측정·비교·데이터·전문 분석 등 알찬 정보).",
-        "- yellow = 요약으로 충분: 정보는 있지만 이 요약으로 충분하거나, 군더더기·잡담이 섞임.",
+        "- yellow = 요약으로 충분: 정보는 있지만 이 기사로 충분하거나, 군더더기·잡담이 섞임.",
         "- red = 건너뛰어도 됨: 낚시 제목, 광고·협찬 위주, 알맹이 없음, 이미 아는 내용 반복.",
-        "reason: 판정 이유 한 줄(40자 안팎). conclusion: 영상의 결론 한 문장.",
-        "points: 핵심 요점 3~5개, 각 50자 이내, 숫자·이름·가격·제원은 살려서.",
-        f"tags: {CFG['tagHint']} 1~4개. 없으면 브랜드나 주제 1개.",
-        "입력에 없는 내용은 절대 지어내지 마." + (" 제목·설명만으로는 확신하기 어려우니 보수적으로 판정하고, 정보가 부족하면 yellow로." if mode == "meta" else ""),
+        "reason: 판정 이유 한 줄(40자 안팎).",
+        "출처 표기·면책 문구는 쓰지 마(사이트가 따로 붙임)." + (" 제목·설명만으로는 확신하기 어려우니 보수적으로 쓰고, 정보가 부족하면 yellow로." if mode == "meta" else ""),
         "",
         f"제목: {it['title']}",
         f"채널: {it['channel']}",
     ])
 
 
-def gemini(parts, key, retries=4):
+def gemini(parts, key, retries=4, schema=None):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    body = {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.2, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
+    body = {"contents": [{"parts": parts}], "generationConfig": {"responseMimeType": "application/json", "responseSchema": schema or SCHEMA, "temperature": 0.3, "mediaResolution": "MEDIA_RESOLUTION_LOW"}}
     delay = 15
     for a in range(retries):
         try:
@@ -213,15 +227,61 @@ def gemini(parts, key, retries=4):
     return None, "retries"
 
 
-def clean(res):
+def slugify(t):
+    t = re.sub(r"[^a-z0-9]+", "-", str(t).lower()).strip("-")
+    return "-".join(t.split("-")[:7])[:60].strip("-")
+
+
+def clean(res, it=None):
+    """Gemini 응답 → 기사 필드. 기사 형식이 비어 있으면 None."""
     light = res.get("light") if res.get("light") in ("green", "yellow", "red") else "yellow"
-    pts = [str(p).strip() for p in res.get("points", []) if str(p).strip()][:5]
+    body = [str(p).strip()[:420] for p in res.get("body", []) if str(p).strip()][:4]
+    head = str(res.get("headline", "")).strip()[:90]
+    lead = str(res.get("lead", "")).strip()[:180]
+    if not head or not lead or len(body) < 2:
+        return None
     tags = []
     for t in res.get("tags", []):
         t = str(t).strip().lstrip("#")
         if t and t not in tags:
             tags.append(t[:30])
-    return {"light": light, "reason": str(res.get("reason", "")).strip()[:120], "conclusion": str(res.get("conclusion", "")).strip()[:200], "points": pts, "tags": tags[:4]}
+    sec = res.get("section") if res.get("section") in SECTIONS else "기타"
+    return {"light": light, "reason": str(res.get("reason", "")).strip()[:120], "headline": head, "lead": lead, "body": body,
+            "section": sec, "tags": tags[:4], "slug": slugify(res.get("slug", "")) or slugify(head) or "car-news",
+            "conclusion": lead, "points": [], "articleAt": NOW.isoformat(timespec="seconds")}
+
+
+def make_briefing(items, briefings, key):
+    if any(b["date"] == TODAY for b in briefings):
+        return "exists"
+    if NOW.astimezone(KST).hour < LIM["briefingHourKST"] and not os.environ.get("FORCE_BRIEFING"):
+        return "wait"
+    day_items = [x for x in items if x.get("light") == "green" and x.get("headline") and x.get("addedAt", "") and dt.datetime.fromisoformat(x["addedAt"]).astimezone(KST).strftime("%Y-%m-%d") == TODAY]
+    if len(day_items) < 2:  # 오늘 새로 쓴 초록 기사가 적으면 최근 24시간 초록 기사로 보충
+        cut = (NOW - dt.timedelta(hours=24)).isoformat()
+        day_items = [x for x in items if x.get("light") == "green" and x.get("headline") and x.get("addedAt", "") >= cut]
+    day_items = sorted(day_items, key=lambda x: x.get("views", 0), reverse=True)[:12]
+    if len(day_items) < 2:
+        return "few"
+    memo = "\n".join(f"{i + 1}. [{x.get('section', '')}] {x['headline']} — {x['lead']} (차종: {', '.join(x.get('tags', []))})" for i, x in enumerate(day_items))
+    ptxt = "\n".join([
+        f"너는 {CFG['outletKind']}의 편집자야. 오늘 '볼 만함(초록)'으로 판정한 자동차 기사들을 묶어 '오늘의 자동차 브리핑' 기사를 써.",
+        "문체는 기사체(~했다, ~이다). 각 기사를 네 말로 요약하고, 입력에 없는 내용은 지어내지 마.",
+        "headline: 40자 안팎('오늘의 자동차 브리핑' 문구는 넣지 마). lead: 한 문장(100자 이내). body: 짧은 문단 3~5개(전기차·신차·시승기 등 흐름별로 묶어서).",
+        "출처 표기·면책 문구는 쓰지 마(사이트가 따로 붙임).",
+        "", "오늘의 초록 기사:", memo,
+    ])
+    res, gerr = gemini([{"text": ptxt}], key, schema=BRIEF_SCHEMA)
+    if res is None:
+        log("briefing fail", gerr)
+        return "fail"
+    body = [str(p).strip()[:500] for p in res.get("body", []) if str(p).strip()][:5]
+    head, lead = str(res.get("headline", "")).strip()[:90], str(res.get("lead", "")).strip()[:200]
+    if not head or not lead or len(body) < 2:
+        return "bad"
+    briefings.insert(0, {"date": TODAY, "headline": head, "lead": lead, "body": body, "ids": [x["id"] for x in day_items], "at": NOW.isoformat(timespec="seconds")})
+    log("[briefing]", head)
+    return "made"
 
 
 # ---------- 메인 ----------
@@ -326,6 +386,10 @@ def main():
             day["videoCount"] += 1
             day["videoSec"] += min(dur or LIM["videoClipSeconds"], LIM["videoClipSeconds"])
         r = clean(res)
+        if r is None:
+            stats["fail"] += 1
+            log("bad article json", c["id"])
+            continue
         item = {
             "id": c["id"], "title": c["title"], "channel": c["channel"], "channelId": c["channelId"],
             "published": c["published"], "views": c["views"], "duration": dur,
@@ -362,13 +426,48 @@ def main():
             if gerr and gerr.startswith("HTTP 429"):
                 break
             continue
+        r = clean(res)
+        if r is None:
+            continue
         day["videoSec"] += clip
-        it.update(clean(res))
+        it.update(r)
         it.update({"source": "video", "lowConfidence": False, "partial": (it.get("duration", 0) == 0 or it.get("duration", 0) > LIM["videoClipSeconds"])})
         upgraded += 1
         log(f"[upgrade {it['light']}] {it['title'][:60]}")
         time.sleep(4.5)
     stats["upgraded"] = upgraded
+
+    # 1-c) 기존 요약(기사 형식 이전)을 기사로 다시 쓰기: 텍스트 호출만 쓰고 영상 한도는 쓰지 않는다
+    rewritten = 0
+    for it in sorted(items, key=lambda x: x.get("published", ""), reverse=True):
+        if rewritten >= LIM["rewritePerRun"]:
+            break
+        if it.get("headline") or (it.get("lowConfidence") and not it.get("upgradeTried")):
+            continue
+        memo = f"판정 {it.get('light')} · {it.get('reason', '')}\n결론: {it.get('conclusion', '')}\n요점:\n" + "\n".join("- " + p for p in it.get("points", []))
+        res, gerr = gemini([{"text": prompt(it, "summary") + "\n\n" + memo}], key)
+        if res is None:
+            log("rewrite fail", it["id"], gerr)
+            if gerr and gerr.startswith("HTTP 429"):
+                break
+            continue
+        r = clean(res)
+        if r is None:
+            it["rewriteTried"] = it.get("rewriteTried", 0) + 1
+            continue
+        r["light"] = it.get("light", r["light"])  # 신호등 판정은 유지
+        r["points"] = it.get("points", [])
+        r["tags"] = r["tags"] or it.get("tags", [])
+        it.update(r)
+        rewritten += 1
+        log(f"[rewrite {it['light']}] {r['headline'][:50]}")
+        time.sleep(4.5)
+    stats["rewritten"] = rewritten
+
+    # 1-d) 오늘의 자동차 브리핑: 하루 1회, 그날의 초록 기사로 Gemini 1회 호출
+    briefings = load(DATA / "briefings.json", [])
+    stats["briefing"] = make_briefing(items + new, briefings, key)
+    save(DATA / "briefings.json", briefings[:LIM["briefingKeep"]])
 
     # 2) 저장 + 보관
     items = new + items
@@ -382,7 +481,7 @@ def main():
         af = DATA / "archive" / f"{ym}.json"
         arr = load(af, [])
         if not any(a["id"] == it["id"] for a in arr):
-            arr.append({k: it[k] for k in ("id", "title", "channel", "published", "light", "reason", "tags") if k in it})
+            arr.append({k: it[k] for k in ("id", "title", "channel", "published", "light", "reason", "tags", "headline", "section", "slug") if k in it})
             save(af, arr)
     save(ITEMS_F, keep)
     prune = (NOW - dt.timedelta(days=45)).isoformat()
@@ -395,7 +494,7 @@ def main():
 
     # 3) 사이트 생성
     import build_site
-    build_site.build(keep, state)
+    build_site.build(keep, state, briefings)
 
 
 if __name__ == "__main__":

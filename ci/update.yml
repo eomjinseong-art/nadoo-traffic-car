@@ -1,11 +1,15 @@
 name: update
 on:
   schedule:
-    - cron: "23 */2 * * *"   # 2시간마다 KST 01:23, 03:23 … 23:23
+    - cron: "23 */2 * * *"   # 2시간마다(UTC 짝수 시 :23 = KST 홀수 시 :23)
   workflow_dispatch:
     inputs:
       max_items:
         description: "이번 실행에서 요약할 최대 영상 수 (비우면 설정값)"
+        required: false
+        default: ""
+      force_briefing:
+        description: "true면 시간과 상관없이 오늘의 브리핑을 지금 생성"
         required: false
         default: ""
 permissions:
@@ -29,6 +33,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           MAX_ITEMS: ${{ github.event.inputs.max_items }}
+          FORCE_BRIEFING: ${{ github.event.inputs.force_briefing == 'true' && '1' || '' }}
         run: python3 scripts/run.py
       - name: Commit data
         run: |

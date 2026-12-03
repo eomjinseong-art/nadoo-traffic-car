@@ -5,14 +5,16 @@
   "siteUrl": "https://nadoo-traffic-car.vercel.app",
   "counterNamespace": "nadoo-traffic-car",
   "topicKo": "자동차",
-  "tagline": "자동차 유튜브, 볼 만한지 신호등으로 먼저 확인하세요",
-  "description": "국내외 자동차 리뷰·시승기·신차 유튜브를 AI가 요약하고 초록(볼 만함)·노랑(요약으로 충분)·빨강(건너뛰어도 됨) 신호등으로 나눠요.",
+  "tagline": "자동차 유튜브를 AI가 읽고 정리하는 영상 요약 매체",
+  "description": "국내외 자동차 리뷰·시승기·신차 유튜브를 AI가 기사 형식으로 요약하고, 초록(볼 만함)·노랑(요약으로 충분)·빨강(건너뛰어도 됨) 신호등으로 판정해 드려요.",
   "seoKeywords": [
     "자동차 유튜브 요약",
     "시승기 요약",
     "신차 리뷰",
     "전기차 리뷰",
-    "자동차 신호등",
+    "중고차",
+    "자동차 뉴스",
+    "AI 영상 요약",
     "나두"
   ],
   "tagLabel": "차종",
@@ -24,18 +26,6 @@
     "자동차 리뷰",
     "car review 2026",
     "new car first drive"
-  ],
-  "quickChips": [
-    "전기차",
-    "SUV",
-    "하이브리드",
-    "현대",
-    "기아",
-    "제네시스",
-    "BMW",
-    "벤츠",
-    "테슬라",
-    "중고차"
   ],
   "limits": {
     "lookbackHours": 72,
@@ -49,28 +39,11 @@
     "transcriptMaxChars": 30000,
     "retentionDays": 30,
     "maxItems": 3000,
-    "chunkSize": 40
+    "chunkSize": 40,
+    "rewritePerRun": 10,
+    "briefingHourKST": 21,
+    "briefingKeep": 90
   },
-  "ads": [
-    {
-      "emoji": "🚗",
-      "title": "차량용 휴대폰 거치대",
-      "copy": "시승기는 영상으로, 길 안내는 거치대 위 휴대폰으로. 손은 핸들에 두세요.",
-      "cta": "쿠팡에서 차량용 거치대 보기"
-    },
-    {
-      "emoji": "📹",
-      "title": "블랙박스",
-      "copy": "리뷰어처럼 매일 주행을 기록합니다. 다만 이건 조회수 대신 안심을 쌓아요.",
-      "cta": "쿠팡에서 블랙박스 보기"
-    },
-    {
-      "emoji": "🧽",
-      "title": "셀프 세차 용품",
-      "copy": "신차 리뷰 속 그 광택, 주말 한 시간이면 내 차에도 가능합니다.",
-      "cta": "쿠팡에서 세차 용품 보기"
-    }
-  ],
   "channels": [
     {
       "id": "UCMTZqwCdw9Nynw9BkCgfeRQ",
@@ -516,6 +489,207 @@
       "id": "UCNlUrWIBaaRjKMGB55GH3Sw",
       "name": "유쎄오 TV(Feat.이브이몬스터)",
       "lang": "ko"
+    }
+  ],
+  "sections": [
+    {
+      "key": "new",
+      "label": "신차"
+    },
+    {
+      "key": "review",
+      "label": "시승기"
+    },
+    {
+      "key": "ev",
+      "label": "전기차"
+    },
+    {
+      "key": "used",
+      "label": "중고차"
+    },
+    {
+      "key": "etc",
+      "label": "기타"
+    }
+  ],
+  "outletKind": "AI 영상 요약 매체",
+  "contactUrl": "https://tinalinkeom.vercel.app/",
+  "monetization": {
+    "_help": "group별 후보 목록. url은 기존에 쓰던 실제 제휴 링크만 넣는다(nadoo-ads/ads.json과 동일). 비어 있으면 그 group은 건너뜀. days=노출 요일(KST 0=일). {model}은 기사의 첫 차종으로 치환.",
+    "rent": [
+      {
+        "id": "len3",
+        "type": "cpa",
+        "url": "https://len3yxugo2.sens.kr",
+        "emoji": "🔑",
+        "title": "{model} 장기렌트·리스 견적 상담",
+        "copy": "차종과 기간을 정하면 월 납입금 견적을 상담으로 안내받을 수 있어요.",
+        "cta": "견적 상담 보기",
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "p3o6",
+        "type": "cpa",
+        "url": "https://p3o6bjld12.sens.kr",
+        "emoji": "🔑",
+        "title": "{model} 장기렌트·리스 조건 비교",
+        "copy": "원하는 차종의 렌트·리스 조건을 비교해 보고 상담을 신청할 수 있어요.",
+        "cta": "상담 페이지 보기",
+        "days": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "tire": [
+      {
+        "id": "nex1",
+        "type": "cpa",
+        "url": "https://nex1x3mxs4.sens.kr",
+        "emoji": "🛞",
+        "title": "넥센타이어 렌탈 상담",
+        "copy": "타이어를 한 번에 사지 않고 월 단위로 이용하는 렌탈 조건을 확인해 보세요.",
+        "cta": "렌탈 조건 보기"
+      },
+      {
+        "id": "hfb9",
+        "type": "cpa",
+        "url": "https://hfb9sym9fb.sens.kr",
+        "emoji": "❄️",
+        "title": "윈터타이어 렌탈 상담",
+        "copy": "겨울철 윈터타이어를 렌탈로 이용하는 방법을 안내받을 수 있어요.",
+        "cta": "렌탈 조건 보기",
+        "months": [
+          11,
+          12,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "insurance": [],
+    "coupang": [
+      {
+        "id": "cp-dashcam",
+        "type": "coupang",
+        "url": "https://link.coupang.com/a/hsdzLh1vB6",
+        "emoji": "📹",
+        "title": "블랙박스",
+        "copy": "매일 주행을 기록해 두면 마음이 한결 편해요.",
+        "cta": "쿠팡에서 블랙박스 보기"
+      },
+      {
+        "id": "cp-mount",
+        "type": "coupang",
+        "url": "https://link.coupang.com/a/hsdzLh1vB6",
+        "emoji": "🚗",
+        "title": "차량용 휴대폰 거치대",
+        "copy": "길 안내는 거치대 위 휴대폰으로, 손은 핸들에 두세요.",
+        "cta": "쿠팡에서 차량용 거치대 보기"
+      },
+      {
+        "id": "cp-wash",
+        "type": "coupang",
+        "url": "https://link.coupang.com/a/hsdzLh1vB6",
+        "emoji": "🧽",
+        "title": "셀프 세차 용품",
+        "copy": "주말 한 시간이면 내 차도 신차 리뷰 속 광택에 가까워져요.",
+        "cta": "쿠팡에서 세차 용품 보기"
+      },
+      {
+        "id": "cp-tire",
+        "type": "coupang",
+        "url": "https://link.coupang.com/a/hsdzLh1vB6",
+        "emoji": "🛞",
+        "title": "타이어 관리 용품",
+        "copy": "공기압 점검과 와이퍼 교체, 계절이 바뀌면 한 번씩 챙겨 보세요.",
+        "cta": "쿠팡에서 차량 관리 용품 보기"
+      }
+    ],
+    "plan": {
+      "신차": [
+        "rent",
+        "insurance",
+        "coupang"
+      ],
+      "시승기": [
+        "rent",
+        "insurance",
+        "coupang"
+      ],
+      "전기차": [
+        "rent",
+        "coupang",
+        "insurance"
+      ],
+      "중고차": [
+        "tire",
+        "insurance",
+        "coupang"
+      ],
+      "기타": [
+        "coupang",
+        "insurance",
+        "rent"
+      ],
+      "home": [
+        "rent",
+        "coupang"
+      ]
+    }
+  },
+  "crossLinks": [
+    {
+      "title": "오토픽스",
+      "desc": "자동차 용품, 쿠팡에서 고르기 전 한눈에 보는 추천 모음",
+      "url": "https://car-parts-cpang.vercel.app/"
+    },
+    {
+      "title": "분노의 질주 아카이브",
+      "desc": "영화 속 그 차들, 시리즈별 차량 74대",
+      "url": "https://ff-archive.vercel.app/"
+    },
+    {
+      "title": "본드 아카이브",
+      "desc": "007 영화 속 본드카 모아 보기",
+      "url": "https://bond-archive-two.vercel.app/"
+    },
+    {
+      "title": "미국차 컬렉션 아카이브",
+      "desc": "머슬카부터 픽업까지 미국차 모음",
+      "url": "https://usa-motors.vercel.app/"
+    },
+    {
+      "title": "브리티시 모터스",
+      "desc": "영국 브랜드와 영화 속 영국차",
+      "url": "https://british-motors.vercel.app/"
+    },
+    {
+      "title": "이탈리아 차량 아카이브",
+      "desc": "페라리·람보르기니 등 이탈리아 차량",
+      "url": "https://italian-motors.vercel.app/"
+    },
+    {
+      "title": "그란 투리스모 아카이브",
+      "desc": "게임에서 영화로, 그란 투리스모 이야기",
+      "url": "https://granturismo-archive.vercel.app/"
+    },
+    {
+      "title": "포드 V 페라리 아카이브",
+      "desc": "르망을 달린 레이스카 이야기",
+      "url": "https://fordvferrari-archive.vercel.app/"
     }
   ]
 }
