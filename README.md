@@ -32,10 +32,12 @@
 1. 이 저장소를 새 이름으로 복제 (예: `nadoo-traffic-coin`).
 2. `config/topic.json`만 바꾸기: `id`, `siteName`, `siteShort`, `siteUrl`, `counterNamespace`, `topicKo`, `tagline`, `description`, `seoKeywords`, `tagLabel`, `tagHint`, `promptTopic`, `searchQueries`, `quickChips`, `ads`, `channels`(`{id, name, lang}` — 채널 ID는 UC로 시작).
 3. `data/`를 비우고(`[]`/삭제) `python3 scripts/build_site.py`로 빈 사이트 생성.
-4. 새 저장소에 `GEMINI_API_KEY` 시크릿 추가, Vercel에 저장소 연결(프레임워크 없음, 출력 `site`).
-5. Actions에서 `update`를 수동 실행(`max_items` 30 정도)하면 첫 콘텐츠가 채워집니다.
+4. 스케줄러: `ci/*.yml`을 새 저장소의 `.github/workflows/`에 넣고 `GEMINI_API_KEY` 시크릿 추가 — 또는 nadoo-ops에 `traffic-car-update.yml`을 복제해 저장소 이름·deploy key 시크릿만 바꾸기.
+5. Vercel에 저장소 연결(프레임워크 없음, 출력 `site`, `vercel.json` 그대로).
+6. 워크플로를 수동 실행(`max_items` 30 정도)하면 첫 콘텐츠가 채워집니다.
 
-## 장기 무인 운영
-- `update.yml`: 2시간마다 실행, 실패하면 GitHub 기본 알림 메일.
-- `keepalive.yml`: 매주 일요일 커밋 + 비활성으로 꺼진 워크플로 다시 켜기.
-- 데이터는 저장소에 커밋되므로 Vercel이 푸시마다 다시 배포합니다(빌드 없음).
+## 장기 무인 운영 (스케줄러 위치)
+- 실제 스케줄러는 **`eomjinseong-art/nadoo-ops`의 `.github/workflows/traffic-car-update.yml`** 이에요(2시간마다 + 수동 실행). 이 저장소를 쓰기 전용 deploy key(`TRAFFIC_CAR_DEPLOY_KEY`)로 체크아웃해 실행하고 데이터만 푸시해요. nadoo-ops는 이미 주간 keepalive가 돌고 있어 60일 비활성 정지에 걸리지 않아요.
+- 실패하면 GitHub 기본 알림 메일이 와요.
+- 데이터는 이 저장소에 커밋되므로 Vercel이 푸시마다 다시 배포합니다(빌드 없음).
+- `ci/update.yml`, `ci/keepalive.yml`은 복제한 저장소에 workflow를 직접 둘 수 있을 때 `.github/workflows/`로 옮겨 쓰는 템플릿이에요(이때는 GITHUB_TOKEN으로 푸시, 시크릿은 그 저장소에).
