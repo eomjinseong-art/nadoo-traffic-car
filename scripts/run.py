@@ -442,8 +442,9 @@ def main():
     for it in sorted(items, key=lambda x: x.get("published", ""), reverse=True):
         if rewritten >= LIM["rewritePerRun"]:
             break
-        if it.get("headline") or (it.get("lowConfidence") and not it.get("upgradeTried")):
-            continue
+        budget_left = video_run < LIM["videoFallbackPerRun"] and day["videoCount"] < LIM["videoFallbackPerDay"]
+        if it.get("headline") or (it.get("lowConfidence") and not it.get("upgradeTried") and budget_left):
+            continue  # 신뢰도 낮음 항목은 영상 한도가 남을 때 영상 기반으로 재작성, 한도가 없으면 저장된 메모로 재작성
         memo = f"판정 {it.get('light')} · {it.get('reason', '')}\n결론: {it.get('conclusion', '')}\n요점:\n" + "\n".join("- " + p for p in it.get("points", []))
         res, gerr = gemini([{"text": prompt(it, "summary") + "\n\n" + memo}], key)
         if res is None:
