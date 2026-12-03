@@ -41,17 +41,11 @@ def ad_html(ad):
 
 def item_page(it, tpl):
     pts = "".join(f"<li>{html.escape(p)}</li>" for p in it.get("points", []))
-    tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in it.get("tags", []))
-    note = ""
-    if it.get("lowConfidence"):
-        note = '<p class="note">자막을 못 받아 제목·설명만으로 요약했어요. 신뢰도가 낮아요.</p>'
-    elif it.get("partial"):
-        note = '<p class="note">자막 대신 영상 앞부분을 보고 요약했어요.</p>'
     desc = f"[{LABEL[it['light']]}] {it.get('reason', '')} · {it.get('conclusion', '')}"[:160]
     return fill(tpl, {
         "TITLE": it["title"], "VID": it["id"], "CHANNEL": it["channel"], "LIGHT": it["light"], "LIGHT_LABEL": LABEL[it["light"]],
         "REASON": it.get("reason", ""), "CONCLUSION": it.get("conclusion", ""), "PUBLISHED": it.get("published", "")[:10],
-        "META_DESC": desc, "THUMB": it.get("thumb", ""), "RAW_POINTS": pts, "RAW_TAGS": tags, "RAW_NOTE": note,
+        "META_DESC": desc, "THUMB": it.get("thumb", ""), "RAW_POINTS": pts,
         "RAW_AD": ad_html(CFG["ads"][sum(map(ord, it["id"])) % len(CFG["ads"])]),
     })
 
@@ -61,7 +55,7 @@ def build(items, state):
     for name in ("app.js", "style.css", "favicon.svg"):
         shutil.copy(tpl_dir / name, SITE / name)
     ads = CFG["ads"]
-    (SITE / "index.html").write_text(fill((tpl_dir / "index.html").read_text(encoding="utf-8"), {"RAW_AD1": ad_html(ads[0]), "RAW_AD2": ad_html(ads[1 % len(ads)]), "RAW_CHIPS": json.dumps(CFG.get("quickChips", []), ensure_ascii=False)}), encoding="utf-8")
+    (SITE / "index.html").write_text(fill((tpl_dir / "index.html").read_text(encoding="utf-8"), {"RAW_AD1": ad_html(ads[0]), "RAW_AD2": ad_html(ads[1 % len(ads)])}), encoding="utf-8")
 
     # 데이터 조각
     data = SITE / "data"

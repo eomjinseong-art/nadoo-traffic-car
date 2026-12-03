@@ -1,521 +1,521 @@
 {
- "id": "car",
- "siteName": "나두 신호등 · 자동차",
- "siteShort": "자동차 신호등",
- "siteUrl": "https://nadoo-traffic-car.vercel.app",
- "counterNamespace": "nadoo-traffic-car",
- "topicKo": "자동차",
- "tagline": "자동차 유튜브, 볼 만한지 신호등으로 먼저 확인하세요",
- "description": "국내외 자동차 리뷰·시승기·신차 유튜브를 AI가 요약하고 초록(볼 만함)·노랑(요약으로 충분)·빨강(건너뛰어도 됨) 신호등으로 나눠요.",
- "seoKeywords": [
-  "자동차 유튜브 요약",
-  "시승기 요약",
-  "신차 리뷰",
-  "전기차 리뷰",
-  "자동차 신호등",
-  "나두"
- ],
- "tagLabel": "차종",
- "tagHint": "차종·브랜드 이름 (예: 아이오닉 5, 쏘렌토, BMW 5시리즈, 테슬라 모델 Y)",
- "promptTopic": "자동차(신차, 시승기, 리뷰, 전기차, 중고차, 정비, 자동차 산업 뉴스)",
- "searchQueries": [
-  "신차 시승기",
-  "전기차 리뷰",
-  "자동차 리뷰",
-  "car review 2026",
-  "new car first drive"
- ],
- "quickChips": [
-  "전기차",
-  "SUV",
-  "하이브리드",
-  "현대",
-  "기아",
-  "제네시스",
-  "BMW",
-  "벤츠",
-  "테슬라",
-  "중고차"
- ],
- "limits": {
-  "lookbackHours": 72,
-  "minViews": 300,
-  "maxPerRun": 10,
-  "dailyCap": 110,
-  "videoFallbackPerRun": 4,
-  "videoFallbackPerDay": 40,
-  "videoMaxMinutes": 60,
-  "videoClipSeconds": 600,
-  "transcriptMaxChars": 30000,
-  "retentionDays": 30,
-  "maxItems": 3000,
-  "chunkSize": 40
- },
- "ads": [
-  {
-   "emoji": "🚗",
-   "title": "차량용 휴대폰 거치대",
-   "copy": "시승기는 영상으로, 길 안내는 거치대 위 휴대폰으로. 손은 핸들에 두세요.",
-   "cta": "쿠팡에서 차량용 거치대 보기"
-  },
-  {
-   "emoji": "📹",
-   "title": "블랙박스",
-   "copy": "리뷰어처럼 매일 주행을 기록합니다. 다만 이건 조회수 대신 안심을 쌓아요.",
-   "cta": "쿠팡에서 블랙박스 보기"
-  },
-  {
-   "emoji": "🧽",
-   "title": "셀프 세차 용품",
-   "copy": "신차 리뷰 속 그 광택, 주말 한 시간이면 내 차에도 가능합니다.",
-   "cta": "쿠팡에서 세차 용품 보기"
-  }
- ],
- "channels": [
-  {
-   "id": "UCMTZqwCdw9Nynw9BkCgfeRQ",
-   "name": "모트라인 MOTline",
-   "lang": "ko"
-  },
-  {
-   "id": "UCfcgDLazgMa1L92Kl3r9ZAA",
-   "name": "오토뷰(AutoView) - 자동차 & 타이어 구입 참고서",
-   "lang": "ko"
-  },
-  {
-   "id": "UCBGA_s968UKNI5Xqkp8kbdQ",
-   "name": "신차연구소_카랩",
-   "lang": "ko"
-  },
-  {
-   "id": "UCd5CdYxogKBwvv1xyuxhvZA",
-   "name": "김한용의 MOCAR",
-   "lang": "ko"
-  },
-  {
-   "id": "UC-IBt8pM8hWx8wiwjcDLdIQ",
-   "name": "한상기 오토프레스 Han Sang Ki",
-   "lang": "ko"
-  },
-  {
-   "id": "UCT29dZNPg6exiMyMrVLL0fg",
-   "name": "mediaAUTO 미디어오토",
-   "lang": "ko"
-  },
-  {
-   "id": "UCp0B9n0YYC8E8bJmS5i4oqw",
-   "name": "모터그래프",
-   "lang": "ko"
-  },
-  {
-   "id": "UC2PSaEnLp6pyqFCvYvhrZmw",
-   "name": "다키포스트 DAKIPOST",
-   "lang": "ko"
-  },
-  {
-   "id": "UCChdwfg0T9qJd_vdGFMTiBg",
-   "name": "차업차득",
-   "lang": "ko"
-  },
-  {
-   "id": "UCeXRRXhW05gCPY4sqEhIY7g",
-   "name": "CARGUY / 아재라이드",
-   "lang": "ko"
-  },
-  {
-   "id": "UCFUpTxU3nlGed-suY-FjjxA",
-   "name": "우파푸른하늘Woopa TV",
-   "lang": "ko"
-  },
-  {
-   "id": "UCSuhLNKQsW0-_JtjzIumbvA",
-   "name": "차살때 스튜디오",
-   "lang": "ko"
-  },
-  {
-   "id": "UCYsgAozzysQ7WuAs_ao4K5w",
-   "name": "데일리카 Dailycar",
-   "lang": "ko"
-  },
-  {
-   "id": "UCP10oDmRzhVQaVSyjKZ4c3A",
-   "name": "ROADTEST 로드테스트",
-   "lang": "ko"
-  },
-  {
-   "id": "UCZp9xeMSXrhlxFvOEuBCoAQ",
-   "name": "강병휘의 Station.B",
-   "lang": "ko"
-  },
-  {
-   "id": "UCvPFlsYBnr16wooO_ntpZ0w",
-   "name": "카이즈유",
-   "lang": "ko"
-  },
-  {
-   "id": "UCsjzJWuBnPyA8-tj9pEDwXg",
-   "name": "오토기어 autogear - 자동차에 대한 모든 정보",
-   "lang": "ko"
-  },
-  {
-   "id": "UCKMvfhMdy4WQERhROTFbdhA",
-   "name": "TopGear Korea",
-   "lang": "ko"
-  },
-  {
-   "id": "UC7QZ9cGZ-Ns2b5i4VEJvTUw",
-   "name": "헤이딜러",
-   "lang": "ko"
-  },
-  {
-   "id": "UCjCqOThGGecn3rbCOz_5YtA",
-   "name": "카바조",
-   "lang": "ko"
-  },
-  {
-   "id": "UC4_AL-HBcYBjCTyNnMw0DOw",
-   "name": "자동차읽어주는남자(carreadingman)",
-   "lang": "ko"
-  },
-  {
-   "id": "UCP_ZSFloPlX3wjSPVjU0mxQ",
-   "name": "차읽남TV",
-   "lang": "ko"
-  },
-  {
-   "id": "UCMGa9iRCmboIJvjH9jMR2fg",
-   "name": "카통령",
-   "lang": "ko"
-  },
-  {
-   "id": "UCVrhs0KbRm4TP8w5EtBKA8A",
-   "name": "차부장의 중고차리포트",
-   "lang": "ko"
-  },
-  {
-   "id": "UC840FnLtijxP1IQ6ZjRrUUg",
-   "name": "오토스파이넷",
-   "lang": "ko"
-  },
-  {
-   "id": "UC-VgnT1TZ-BlMAy4-Rb8KfQ",
-   "name": "카매니저",
-   "lang": "ko"
-  },
-  {
-   "id": "UCLwH6qjWELskt7sGT2b3FOg",
-   "name": "보배드림 TV",
-   "lang": "ko"
-  },
-  {
-   "id": "UCsqjHFMB_JYTaEnf_vmTNqg",
-   "name": "Doug DeMuro",
-   "lang": "en"
-  },
-  {
-   "id": "UCUhFaUpnq31m6TNX2VKVSVA",
-   "name": "carwow",
-   "lang": "en"
-  },
-  {
-   "id": "UCjOl2AUblVmg2rA_cRgZkFg",
-   "name": "Top Gear",
-   "lang": "en"
-  },
-  {
-   "id": "UCOqhTsqySBCBTy571GArcXg",
-   "name": "Car and Driver",
-   "lang": "en"
-  },
-  {
-   "id": "UCgUvk6jVaf-1uKOqG8XNcaQ",
-   "name": "savagegeese",
-   "lang": "en"
-  },
-  {
-   "id": "UC86SBFIAgnYL3ll2ZDgmsuA",
-   "name": "TheStraightPipes",
-   "lang": "en"
-  },
-  {
-   "id": "UCyXiDU5qjfOPxgOPeFWGwKw",
-   "name": "Throttle House",
-   "lang": "en"
-  },
-  {
-   "id": "UClqhvGmHcvWL9w3R48t9QXQ",
-   "name": "Engineering Explained",
-   "lang": "en"
-  },
-  {
-   "id": "UCIMzhx509wEXMuGkTK-kD9Q",
-   "name": "Autocar",
-   "lang": "en"
-  },
-  {
-   "id": "UC-GJbheknHZhSM7-Jgn63jg",
-   "name": "What Car?",
-   "lang": "en"
-  },
-  {
-   "id": "UCYCgq9pdIv95dnjMPFdk_DQ",
-   "name": "Auto Express",
-   "lang": "en"
-  },
-  {
-   "id": "UCwocwQcOwYxK2r53YTD0_IQ",
-   "name": "redlinereviews",
-   "lang": "en"
-  },
-  {
-   "id": "UC6S0jAvcapqJ48ZzLfva12g",
-   "name": "The Fast Lane Car",
-   "lang": "en"
-  },
-  {
-   "id": "UC2J-0g_nxlwcD9JBK1eTleQ",
-   "name": "Auto Focus",
-   "lang": "en"
-  },
-  {
-   "id": "UCVRZKu68-4tQIk7_3CJ_wKA",
-   "name": "Out of Spec Reviews",
-   "lang": "en"
-  },
-  {
-   "id": "UCzz4CoEgSgWNs9ZAvRMhW2A",
-   "name": "Everything Electric CARS",
-   "lang": "en"
-  },
-  {
-   "id": "UCG1QcV31eoSaX4rE8avQL4A",
-   "name": "Bjørn Nyland",
-   "lang": "en"
-  },
-  {
-   "id": "UCLgEVx4mzk3T3mzgbKG54Eg",
-   "name": "Hagerty",
-   "lang": "en"
-  },
-  {
-   "id": "UCQMELFlXQL38KPm8kM-4Adg",
-   "name": "Jay Leno's Garage",
-   "lang": "en"
-  },
-  {
-   "id": "UCKSVUHI9rbbkXhvAXK-2uxA",
-   "name": "Supercar Blondie",
-   "lang": "en"
-  },
-  {
-   "id": "UCIRgR4iANHI2taJdz8hjwLw",
-   "name": "Shmee150",
-   "lang": "en"
-  },
-  {
-   "id": "UCrBr8w4ki1xAcQ1JVDp_-Fg",
-   "name": "Seen Through Glass",
-   "lang": "en"
-  },
-  {
-   "id": "UCNBbCOuAN1NZAuj0vPe_MkA",
-   "name": "Car Throttle",
-   "lang": "en"
-  },
-  {
-   "id": "UCdEczn3MVkx_4PnMZ10MVFA",
-   "name": "Hoovies Garage",
-   "lang": "en"
-  },
-  {
-   "id": "UCgeGealT0QYcrnoYRMltDZg",
-   "name": "TheSmokingTire",
-   "lang": "en"
-  },
-  {
-   "id": "UCv-FM9e2vGXIEExo7L-ogOQ",
-   "name": "EverydayDriver",
-   "lang": "en"
-  },
-  {
-   "id": "UCG0__4AhnoCWRH7TPO0PQyg",
-   "name": "Autogefühl",
-   "lang": "en"
-  },
-  {
-   "id": "UC7rtNvplK-tISKtVXKECZCg",
-   "name": "Cars Com",
-   "lang": "en"
-  },
-  {
-   "id": "UCOClvgLYa7g75eIaTdwj_vg",
-   "name": "Consumer Reports",
-   "lang": "en"
-  },
-  {
-   "id": "UCIB5XXHNAWWzTOw6guIMYCg",
-   "name": "Harry's garage",
-   "lang": "en"
-  },
-  {
-   "id": "UCes1EvRjcKU4sY_UEavndBw",
-   "name": "ChrisFix",
-   "lang": "en"
-  },
-  {
-   "id": "UCuxpxCCevIlF-k-K5YU8XPA",
-   "name": "Scotty Kilmer",
-   "lang": "en"
-  },
-  {
-   "id": "UCjlSaCqy_053syvsinPnZXw",
-   "name": "mattarmstrong",
-   "lang": "en"
-  },
-  {
-   "id": "UC5rBpVgv83gYPZ593XwQUsA",
-   "name": "The Drive",
-   "lang": "en"
-  },
-  {
-   "id": "UCMRAgdqOg7RzvxpgupuHLnw",
-   "name": "High Performance Cars",
-   "lang": "en"
-  },
-  {
-   "id": "UCiNh73nU9grIPMhzxl38dwQ",
-   "name": "RoadandTrack",
-   "lang": "en"
-  },
-  {
-   "id": "UCwMG9NbLfT2knQJYv0hN9Gg",
-   "name": "thecarconnection",
-   "lang": "en"
-  },
-  {
-   "id": "UCKZuL6zSJIvGjuZQ7teB7EA",
-   "name": "MotorBiscuit",
-   "lang": "en"
-  },
-  {
-   "id": "UCcOIZzJgLCyMPILY7-1Vsdg",
-   "name": "Electrek.co",
-   "lang": "en"
-  },
-  {
-   "id": "UCiUVrqa_L46aapqRr02asAA",
-   "name": "MrCarsHD",
-   "lang": "en"
-  },
-  {
-   "id": "UCsAegdhiYLEoaFGuJFVrqFQ",
-   "name": "MotorTrend Channel",
-   "lang": "en"
-  },
-  {
-   "id": "UCL6JmiMXKoXS6bpP1D3bk8g",
-   "name": "Donut",
-   "lang": "en"
-  },
-  {
-   "id": "UCF8e8zKZ_yk7cL9DvvWGSEw",
-   "name": "Edmunds Cars",
-   "lang": "en"
-  },
-  {
-   "id": "UCj9yUGuMVVdm2DqyvJPUeUQ",
-   "name": "Kelley Blue Book",
-   "lang": "en"
-  },
-  {
-   "id": "UCw4aq8JMlCMBMOQ0PliCkIQ",
-   "name": "InsideEVs",
-   "lang": "en"
-  },
-  {
-   "id": "UC3qM33hHgedfi7qTKKgIApg",
-   "name": "Auto Buyers Guide | Alex on Autos",
-   "lang": "en"
-  },
-  {
-   "id": "UCIVcVVC1clZg2dHMoNmeXcg",
-   "name": "PistonHeads",
-   "lang": "en"
-  },
-  {
-   "id": "UC7Dh_sbcNd4BCXQkAqPM1AQ",
-   "name": "Autotrader",
-   "lang": "en"
-  },
-  {
-   "id": "UCjF2pUd6qxmKQIoxvtBI47A",
-   "name": "CarBuzz",
-   "lang": "en"
-  },
-  {
-   "id": "UCZVleWoR__eD9RjCyYeFfTQ",
-   "name": "AUTO BILD SPORTSCARS",
-   "lang": "en"
-  },
-  {
-   "id": "UCulu1KUYJ_2OBDouc_d-cUA",
-   "name": "Mat Watson Cars",
-   "lang": "en"
-  },
-  {
-   "id": "UCyj5OG4nbnQMnueBOvryi9g",
-   "name": "Cleanerwatt",
-   "lang": "en"
-  },
-  {
-   "id": "UCzm5GOElgUN-oLutNduDObA",
-   "name": "carwow 한국",
-   "lang": "ko"
-  },
-  {
-   "id": "UC6A3weMfFzV99JhSqXDmlrw",
-   "name": "Autoherald TV 'CARUMN'",
-   "lang": "ko"
-  },
-  {
-   "id": "UCsDkco4Bnj2rxW1e4C6EPSw",
-   "name": "오토트리뷴 AutoTribune",
-   "lang": "ko"
-  },
-  {
-   "id": "UC9hW79NEvDhxiHBWnUsWI2g",
-   "name": "카테크_CAR&TECH TV",
-   "lang": "ko"
-  },
-  {
-   "id": "UCCbLQtdzoIJB-Ah6_oWFsoA",
-   "name": "남자들의 자동차 - 남차카페",
-   "lang": "ko"
-  },
-  {
-   "id": "UCLWsBZvzWM6xgmAQDaNEy0A",
-   "name": "CARZ_카즈",
-   "lang": "ko"
-  },
-  {
-   "id": "UCtxV9Jt5Ud1qYNHPz83xNeA",
-   "name": "카이드tv",
-   "lang": "ko"
-  },
-  {
-   "id": "UCxOiHGFPllv4Ji4vbp1lejA",
-   "name": "오토랩 AutoLab (구. 오토기어드)",
-   "lang": "ko"
-  },
-  {
-   "id": "UC3cGYEgjOtfxXAQs0juCumQ",
-   "name": "제이특공대 : 수입차 정비 전문",
-   "lang": "ko"
-  },
-  {
-   "id": "UCNlUrWIBaaRjKMGB55GH3Sw",
-   "name": "유쎄오 TV(Feat.이브이몬스터)",
-   "lang": "ko"
-  }
- ]
+  "id": "car",
+  "siteName": "나두 신호등 · 자동차",
+  "siteShort": "자동차 신호등",
+  "siteUrl": "https://nadoo-traffic-car.vercel.app",
+  "counterNamespace": "nadoo-traffic-car",
+  "topicKo": "자동차",
+  "tagline": "자동차 유튜브, 볼 만한지 신호등으로 먼저 확인하세요",
+  "description": "국내외 자동차 리뷰·시승기·신차 유튜브를 AI가 요약하고 초록(볼 만함)·노랑(요약으로 충분)·빨강(건너뛰어도 됨) 신호등으로 나눠요.",
+  "seoKeywords": [
+    "자동차 유튜브 요약",
+    "시승기 요약",
+    "신차 리뷰",
+    "전기차 리뷰",
+    "자동차 신호등",
+    "나두"
+  ],
+  "tagLabel": "차종",
+  "tagHint": "차종·브랜드 이름 (예: 아이오닉 5, 쏘렌토, BMW 5시리즈, 테슬라 모델 Y)",
+  "promptTopic": "자동차(신차, 시승기, 리뷰, 전기차, 중고차, 정비, 자동차 산업 뉴스)",
+  "searchQueries": [
+    "신차 시승기",
+    "전기차 리뷰",
+    "자동차 리뷰",
+    "car review 2026",
+    "new car first drive"
+  ],
+  "quickChips": [
+    "전기차",
+    "SUV",
+    "하이브리드",
+    "현대",
+    "기아",
+    "제네시스",
+    "BMW",
+    "벤츠",
+    "테슬라",
+    "중고차"
+  ],
+  "limits": {
+    "lookbackHours": 72,
+    "minViews": 300,
+    "maxPerRun": 5,
+    "dailyCap": 50,
+    "videoFallbackPerRun": 4,
+    "videoFallbackPerDay": 40,
+    "videoMaxMinutes": 60,
+    "videoClipSeconds": 600,
+    "transcriptMaxChars": 30000,
+    "retentionDays": 30,
+    "maxItems": 3000,
+    "chunkSize": 40
+  },
+  "ads": [
+    {
+      "emoji": "🚗",
+      "title": "차량용 휴대폰 거치대",
+      "copy": "시승기는 영상으로, 길 안내는 거치대 위 휴대폰으로. 손은 핸들에 두세요.",
+      "cta": "쿠팡에서 차량용 거치대 보기"
+    },
+    {
+      "emoji": "📹",
+      "title": "블랙박스",
+      "copy": "리뷰어처럼 매일 주행을 기록합니다. 다만 이건 조회수 대신 안심을 쌓아요.",
+      "cta": "쿠팡에서 블랙박스 보기"
+    },
+    {
+      "emoji": "🧽",
+      "title": "셀프 세차 용품",
+      "copy": "신차 리뷰 속 그 광택, 주말 한 시간이면 내 차에도 가능합니다.",
+      "cta": "쿠팡에서 세차 용품 보기"
+    }
+  ],
+  "channels": [
+    {
+      "id": "UCMTZqwCdw9Nynw9BkCgfeRQ",
+      "name": "모트라인 MOTline",
+      "lang": "ko"
+    },
+    {
+      "id": "UCfcgDLazgMa1L92Kl3r9ZAA",
+      "name": "오토뷰(AutoView) - 자동차 & 타이어 구입 참고서",
+      "lang": "ko"
+    },
+    {
+      "id": "UCBGA_s968UKNI5Xqkp8kbdQ",
+      "name": "신차연구소_카랩",
+      "lang": "ko"
+    },
+    {
+      "id": "UCd5CdYxogKBwvv1xyuxhvZA",
+      "name": "김한용의 MOCAR",
+      "lang": "ko"
+    },
+    {
+      "id": "UC-IBt8pM8hWx8wiwjcDLdIQ",
+      "name": "한상기 오토프레스 Han Sang Ki",
+      "lang": "ko"
+    },
+    {
+      "id": "UCT29dZNPg6exiMyMrVLL0fg",
+      "name": "mediaAUTO 미디어오토",
+      "lang": "ko"
+    },
+    {
+      "id": "UCp0B9n0YYC8E8bJmS5i4oqw",
+      "name": "모터그래프",
+      "lang": "ko"
+    },
+    {
+      "id": "UC2PSaEnLp6pyqFCvYvhrZmw",
+      "name": "다키포스트 DAKIPOST",
+      "lang": "ko"
+    },
+    {
+      "id": "UCChdwfg0T9qJd_vdGFMTiBg",
+      "name": "차업차득",
+      "lang": "ko"
+    },
+    {
+      "id": "UCeXRRXhW05gCPY4sqEhIY7g",
+      "name": "CARGUY / 아재라이드",
+      "lang": "ko"
+    },
+    {
+      "id": "UCFUpTxU3nlGed-suY-FjjxA",
+      "name": "우파푸른하늘Woopa TV",
+      "lang": "ko"
+    },
+    {
+      "id": "UCSuhLNKQsW0-_JtjzIumbvA",
+      "name": "차살때 스튜디오",
+      "lang": "ko"
+    },
+    {
+      "id": "UCYsgAozzysQ7WuAs_ao4K5w",
+      "name": "데일리카 Dailycar",
+      "lang": "ko"
+    },
+    {
+      "id": "UCP10oDmRzhVQaVSyjKZ4c3A",
+      "name": "ROADTEST 로드테스트",
+      "lang": "ko"
+    },
+    {
+      "id": "UCZp9xeMSXrhlxFvOEuBCoAQ",
+      "name": "강병휘의 Station.B",
+      "lang": "ko"
+    },
+    {
+      "id": "UCvPFlsYBnr16wooO_ntpZ0w",
+      "name": "카이즈유",
+      "lang": "ko"
+    },
+    {
+      "id": "UCsjzJWuBnPyA8-tj9pEDwXg",
+      "name": "오토기어 autogear - 자동차에 대한 모든 정보",
+      "lang": "ko"
+    },
+    {
+      "id": "UCKMvfhMdy4WQERhROTFbdhA",
+      "name": "TopGear Korea",
+      "lang": "ko"
+    },
+    {
+      "id": "UC7QZ9cGZ-Ns2b5i4VEJvTUw",
+      "name": "헤이딜러",
+      "lang": "ko"
+    },
+    {
+      "id": "UCjCqOThGGecn3rbCOz_5YtA",
+      "name": "카바조",
+      "lang": "ko"
+    },
+    {
+      "id": "UC4_AL-HBcYBjCTyNnMw0DOw",
+      "name": "자동차읽어주는남자(carreadingman)",
+      "lang": "ko"
+    },
+    {
+      "id": "UCP_ZSFloPlX3wjSPVjU0mxQ",
+      "name": "차읽남TV",
+      "lang": "ko"
+    },
+    {
+      "id": "UCMGa9iRCmboIJvjH9jMR2fg",
+      "name": "카통령",
+      "lang": "ko"
+    },
+    {
+      "id": "UCVrhs0KbRm4TP8w5EtBKA8A",
+      "name": "차부장의 중고차리포트",
+      "lang": "ko"
+    },
+    {
+      "id": "UC840FnLtijxP1IQ6ZjRrUUg",
+      "name": "오토스파이넷",
+      "lang": "ko"
+    },
+    {
+      "id": "UC-VgnT1TZ-BlMAy4-Rb8KfQ",
+      "name": "카매니저",
+      "lang": "ko"
+    },
+    {
+      "id": "UCLwH6qjWELskt7sGT2b3FOg",
+      "name": "보배드림 TV",
+      "lang": "ko"
+    },
+    {
+      "id": "UCsqjHFMB_JYTaEnf_vmTNqg",
+      "name": "Doug DeMuro",
+      "lang": "en"
+    },
+    {
+      "id": "UCUhFaUpnq31m6TNX2VKVSVA",
+      "name": "carwow",
+      "lang": "en"
+    },
+    {
+      "id": "UCjOl2AUblVmg2rA_cRgZkFg",
+      "name": "Top Gear",
+      "lang": "en"
+    },
+    {
+      "id": "UCOqhTsqySBCBTy571GArcXg",
+      "name": "Car and Driver",
+      "lang": "en"
+    },
+    {
+      "id": "UCgUvk6jVaf-1uKOqG8XNcaQ",
+      "name": "savagegeese",
+      "lang": "en"
+    },
+    {
+      "id": "UC86SBFIAgnYL3ll2ZDgmsuA",
+      "name": "TheStraightPipes",
+      "lang": "en"
+    },
+    {
+      "id": "UCyXiDU5qjfOPxgOPeFWGwKw",
+      "name": "Throttle House",
+      "lang": "en"
+    },
+    {
+      "id": "UClqhvGmHcvWL9w3R48t9QXQ",
+      "name": "Engineering Explained",
+      "lang": "en"
+    },
+    {
+      "id": "UCIMzhx509wEXMuGkTK-kD9Q",
+      "name": "Autocar",
+      "lang": "en"
+    },
+    {
+      "id": "UC-GJbheknHZhSM7-Jgn63jg",
+      "name": "What Car?",
+      "lang": "en"
+    },
+    {
+      "id": "UCYCgq9pdIv95dnjMPFdk_DQ",
+      "name": "Auto Express",
+      "lang": "en"
+    },
+    {
+      "id": "UCwocwQcOwYxK2r53YTD0_IQ",
+      "name": "redlinereviews",
+      "lang": "en"
+    },
+    {
+      "id": "UC6S0jAvcapqJ48ZzLfva12g",
+      "name": "The Fast Lane Car",
+      "lang": "en"
+    },
+    {
+      "id": "UC2J-0g_nxlwcD9JBK1eTleQ",
+      "name": "Auto Focus",
+      "lang": "en"
+    },
+    {
+      "id": "UCVRZKu68-4tQIk7_3CJ_wKA",
+      "name": "Out of Spec Reviews",
+      "lang": "en"
+    },
+    {
+      "id": "UCzz4CoEgSgWNs9ZAvRMhW2A",
+      "name": "Everything Electric CARS",
+      "lang": "en"
+    },
+    {
+      "id": "UCG1QcV31eoSaX4rE8avQL4A",
+      "name": "Bjørn Nyland",
+      "lang": "en"
+    },
+    {
+      "id": "UCLgEVx4mzk3T3mzgbKG54Eg",
+      "name": "Hagerty",
+      "lang": "en"
+    },
+    {
+      "id": "UCQMELFlXQL38KPm8kM-4Adg",
+      "name": "Jay Leno's Garage",
+      "lang": "en"
+    },
+    {
+      "id": "UCKSVUHI9rbbkXhvAXK-2uxA",
+      "name": "Supercar Blondie",
+      "lang": "en"
+    },
+    {
+      "id": "UCIRgR4iANHI2taJdz8hjwLw",
+      "name": "Shmee150",
+      "lang": "en"
+    },
+    {
+      "id": "UCrBr8w4ki1xAcQ1JVDp_-Fg",
+      "name": "Seen Through Glass",
+      "lang": "en"
+    },
+    {
+      "id": "UCNBbCOuAN1NZAuj0vPe_MkA",
+      "name": "Car Throttle",
+      "lang": "en"
+    },
+    {
+      "id": "UCdEczn3MVkx_4PnMZ10MVFA",
+      "name": "Hoovies Garage",
+      "lang": "en"
+    },
+    {
+      "id": "UCgeGealT0QYcrnoYRMltDZg",
+      "name": "TheSmokingTire",
+      "lang": "en"
+    },
+    {
+      "id": "UCv-FM9e2vGXIEExo7L-ogOQ",
+      "name": "EverydayDriver",
+      "lang": "en"
+    },
+    {
+      "id": "UCG0__4AhnoCWRH7TPO0PQyg",
+      "name": "Autogefühl",
+      "lang": "en"
+    },
+    {
+      "id": "UC7rtNvplK-tISKtVXKECZCg",
+      "name": "Cars Com",
+      "lang": "en"
+    },
+    {
+      "id": "UCOClvgLYa7g75eIaTdwj_vg",
+      "name": "Consumer Reports",
+      "lang": "en"
+    },
+    {
+      "id": "UCIB5XXHNAWWzTOw6guIMYCg",
+      "name": "Harry's garage",
+      "lang": "en"
+    },
+    {
+      "id": "UCes1EvRjcKU4sY_UEavndBw",
+      "name": "ChrisFix",
+      "lang": "en"
+    },
+    {
+      "id": "UCuxpxCCevIlF-k-K5YU8XPA",
+      "name": "Scotty Kilmer",
+      "lang": "en"
+    },
+    {
+      "id": "UCjlSaCqy_053syvsinPnZXw",
+      "name": "mattarmstrong",
+      "lang": "en"
+    },
+    {
+      "id": "UC5rBpVgv83gYPZ593XwQUsA",
+      "name": "The Drive",
+      "lang": "en"
+    },
+    {
+      "id": "UCMRAgdqOg7RzvxpgupuHLnw",
+      "name": "High Performance Cars",
+      "lang": "en"
+    },
+    {
+      "id": "UCiNh73nU9grIPMhzxl38dwQ",
+      "name": "RoadandTrack",
+      "lang": "en"
+    },
+    {
+      "id": "UCwMG9NbLfT2knQJYv0hN9Gg",
+      "name": "thecarconnection",
+      "lang": "en"
+    },
+    {
+      "id": "UCKZuL6zSJIvGjuZQ7teB7EA",
+      "name": "MotorBiscuit",
+      "lang": "en"
+    },
+    {
+      "id": "UCcOIZzJgLCyMPILY7-1Vsdg",
+      "name": "Electrek.co",
+      "lang": "en"
+    },
+    {
+      "id": "UCiUVrqa_L46aapqRr02asAA",
+      "name": "MrCarsHD",
+      "lang": "en"
+    },
+    {
+      "id": "UCsAegdhiYLEoaFGuJFVrqFQ",
+      "name": "MotorTrend Channel",
+      "lang": "en"
+    },
+    {
+      "id": "UCL6JmiMXKoXS6bpP1D3bk8g",
+      "name": "Donut",
+      "lang": "en"
+    },
+    {
+      "id": "UCF8e8zKZ_yk7cL9DvvWGSEw",
+      "name": "Edmunds Cars",
+      "lang": "en"
+    },
+    {
+      "id": "UCj9yUGuMVVdm2DqyvJPUeUQ",
+      "name": "Kelley Blue Book",
+      "lang": "en"
+    },
+    {
+      "id": "UCw4aq8JMlCMBMOQ0PliCkIQ",
+      "name": "InsideEVs",
+      "lang": "en"
+    },
+    {
+      "id": "UC3qM33hHgedfi7qTKKgIApg",
+      "name": "Auto Buyers Guide | Alex on Autos",
+      "lang": "en"
+    },
+    {
+      "id": "UCIVcVVC1clZg2dHMoNmeXcg",
+      "name": "PistonHeads",
+      "lang": "en"
+    },
+    {
+      "id": "UC7Dh_sbcNd4BCXQkAqPM1AQ",
+      "name": "Autotrader",
+      "lang": "en"
+    },
+    {
+      "id": "UCjF2pUd6qxmKQIoxvtBI47A",
+      "name": "CarBuzz",
+      "lang": "en"
+    },
+    {
+      "id": "UCZVleWoR__eD9RjCyYeFfTQ",
+      "name": "AUTO BILD SPORTSCARS",
+      "lang": "en"
+    },
+    {
+      "id": "UCulu1KUYJ_2OBDouc_d-cUA",
+      "name": "Mat Watson Cars",
+      "lang": "en"
+    },
+    {
+      "id": "UCyj5OG4nbnQMnueBOvryi9g",
+      "name": "Cleanerwatt",
+      "lang": "en"
+    },
+    {
+      "id": "UCzm5GOElgUN-oLutNduDObA",
+      "name": "carwow 한국",
+      "lang": "ko"
+    },
+    {
+      "id": "UC6A3weMfFzV99JhSqXDmlrw",
+      "name": "Autoherald TV 'CARUMN'",
+      "lang": "ko"
+    },
+    {
+      "id": "UCsDkco4Bnj2rxW1e4C6EPSw",
+      "name": "오토트리뷴 AutoTribune",
+      "lang": "ko"
+    },
+    {
+      "id": "UC9hW79NEvDhxiHBWnUsWI2g",
+      "name": "카테크_CAR&TECH TV",
+      "lang": "ko"
+    },
+    {
+      "id": "UCCbLQtdzoIJB-Ah6_oWFsoA",
+      "name": "남자들의 자동차 - 남차카페",
+      "lang": "ko"
+    },
+    {
+      "id": "UCLWsBZvzWM6xgmAQDaNEy0A",
+      "name": "CARZ_카즈",
+      "lang": "ko"
+    },
+    {
+      "id": "UCtxV9Jt5Ud1qYNHPz83xNeA",
+      "name": "카이드tv",
+      "lang": "ko"
+    },
+    {
+      "id": "UCxOiHGFPllv4Ji4vbp1lejA",
+      "name": "오토랩 AutoLab (구. 오토기어드)",
+      "lang": "ko"
+    },
+    {
+      "id": "UC3cGYEgjOtfxXAQs0juCumQ",
+      "name": "제이특공대 : 수입차 정비 전문",
+      "lang": "ko"
+    },
+    {
+      "id": "UCNlUrWIBaaRjKMGB55GH3Sw",
+      "name": "유쎄오 TV(Feat.이브이몬스터)",
+      "lang": "ko"
+    }
+  ]
 }
