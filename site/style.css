@@ -116,3 +116,11 @@ dialog::backdrop{background:rgba(20,14,10,.7)}
 .ad-slot.js .ad{display:none}.ad-slot.js .ad.show{display:block}
 .foot .links a{color:var(--terra);font-weight:600}
 .lead-card{font-size:13px;margin:6px 0 0;color:#3a302a}
+
+/* 빨간 열을 채우는 광고 카드: 본문 카드와 같은 크기, 「광고」는 숨기지 않음 */
+.card.ad-card{display:block;text-decoration:none;min-height:198px}
+.card.ad-card:hover{border-color:var(--terra)}
+.ad-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid var(--ink);color:var(--ink);background:#fff;border-radius:3px;padding:1px 7px;margin-bottom:6px}
+.card.ad-card .reason{background:#f3ece4}
+.card.ad-card .ad-cta{margin:8px 0 0;font-size:13px;color:var(--terra);font-weight:700}
+.card.ad-card .ad-disc{margin:8px 0 0;font-size:11px;color:var(--muted);line-height:1.45}

@@ -36,6 +36,7 @@ def fill(tpl, extra=None):
         "TAGLINE": CFG["tagline"], "DESCRIPTION": CFG["description"], "KEYWORDS": ", ".join(CFG["seoKeywords"]),
         "COUNTER_NS": CFG["counterNamespace"], "COUPANG_URL": COUPANG_URL, "DISCLOSURE": HOME_DISC,
         "TAG_LABEL": CFG.get("tagLabel", "태그"),
+        "GSC_TOKEN": CFG.get("googleSiteVerification", ""),
     }
     rep.update(extra or {})
     for k, v in rep.items():
@@ -194,6 +195,7 @@ def page(title, desc, path, body, active="", og="website", extra_head="", jsonld
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <meta name="keywords" content="{E(", ".join(CFG["seoKeywords"]))}">
+{("<meta name=\"google-site-verification\" content=\"" + E(CFG["googleSiteVerification"]) + "\">") if CFG.get("googleSiteVerification") else ""}
 {f'<meta name="robots" content="{robots}">' if robots else ""}
 <link rel="canonical" href="{E(url)}">
 <meta property="og:type" content="{og}">
@@ -366,12 +368,9 @@ def build(items, state, briefings=None):
     arr = sorted((norm(x) for x in items), key=lambda x: x["addedAt"], reverse=True)
     size = CFG["limits"]["chunkSize"]
 
-    ads = CFG.get("ads") or []
-    if ads:
-        raw1, raw2 = home_ad(ads[0]), home_ad(ads[1 % len(ads)])
-    else:
-        raw1, raw2 = "", ""
-    put("index.html", fill((tpl_dir / "index.html").read_text(encoding="utf-8"), {"RAW_AD1": raw1, "RAW_AD2": raw2}))
+    put("index.html", fill((tpl_dir / "index.html").read_text(encoding="utf-8"), {
+        "RAW_HOME_ADS": json.dumps(CFG.get("homeColumnAds") or [], ensure_ascii=False, separators=(",", ":")),
+    }))
     put("about.html", about_page())
     put("briefing.html", briefing_index(briefings))
     for s in CFG["sections"]:

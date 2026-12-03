@@ -711,5 +711,163 @@
       "copy": "신차 리뷰 속 그 광택, 주말 한 시간이면 내 차에도 가능합니다.",
       "cta": "쿠팡에서 세차 용품 보기"
     }
+  ],
+  "googleSiteVerification": "LglMaYLzS6dacAPQ5ZgZdPgzdtfLbp_1Rk5vh3WNPlM",
+  "homeColumnAds": [
+    {
+      "id": "len3",
+      "type": "cpa",
+      "url": "https://len3yxugo2.sens.kr",
+      "title": "신차, 살지 렌트할지 고민될 때",
+      "copy": "시승기만 보다가 월 납입금에서 막힌다면, 장기렌트·리스 견적부터 비교해 보세요.",
+      "cta": "견적 상담 보기",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "disclosure": "이 광고는 제휴(CPA) 마케팅이 포함되어 있으며, 상담·가입이 이뤄지면 운영자가 수수료를 받을 수 있습니다.",
+      "source": "제휴 광고"
+    },
+    {
+      "id": "p3o6",
+      "type": "cpa",
+      "url": "https://p3o6bjld12.sens.kr",
+      "title": "장기렌트·리스 조건, 한 페이지에서",
+      "copy": "원하는 차종의 렌트·리스 조건을 비교하고 상담을 신청할 수 있어요.",
+      "cta": "상담 페이지 보기",
+      "days": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "disclosure": "이 광고는 제휴(CPA) 마케팅이 포함되어 있으며, 상담·가입이 이뤄지면 운영자가 수수료를 받을 수 있습니다.",
+      "source": "제휴 광고"
+    },
+    {
+      "id": "cp-dashcam",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "블랙박스, 리뷰 대신 기록을",
+      "copy": "초록불 영상은 취향대로 보고, 운행 기록은 블랙박스가 남겨 두게 하세요.",
+      "cta": "쿠팡에서 블랙박스 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-mount",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "거치대 위에 길 안내, 손은 핸들에",
+      "copy": "신호등을 고르는 동안에도 핸드폰은 거치대에 두는 편이 마음이 편해요.",
+      "cta": "쿠팡에서 차량용 거치대 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-wash",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "주말 한 시간, 세차 용품으로",
+      "copy": "노란불은 요약으로 충분하고, 차 광택은 직접 내는 재미가 있어요.",
+      "cta": "쿠팡에서 세차 용품 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-tire",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "타이어 공기압이 시승기보다 먼저",
+      "copy": "계절이 바뀌면 공기압·와이퍼부터. 리뷰는 그다음이어도 늦지 않아요.",
+      "cta": "쿠팡에서 타이어·관리 용품 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-seat",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "시트커버, 새 차 기다리며 하는 변신",
+      "copy": "출고가 늦어도 시트만 바꾸면 실내가 한결 달라 보여요.",
+      "cta": "쿠팡에서 시트커버 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-charger",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "차량용 충전기, 내비게이션의 진짜 연료",
+      "copy": "블랙박스도, 길 안내에 쓰는 폰도, 결국 충전이 버티게 해 줘요.",
+      "cta": "쿠팡에서 차량용 충전기 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-fresh",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "신차 향기는 시승기에만 있지 않게",
+      "copy": "방향제로 흉내만 내 봐도, 퇴근길이 조금은 가볍게 느껴질 때가 있어요.",
+      "cta": "쿠팡에서 차량용 방향제 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-visor",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "선바이저 수납, 톨게이트 카드 자리",
+      "copy": "영수증과 카드가 대시보드를 떠다니면, 그건 영상이 아니라 운전의 빨간불이에요.",
+      "cta": "쿠팡에서 선바이저 수납 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-trunk",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "트렁크 정리함, 세차 용품이 굴러다니지 않게",
+      "copy": "트렁크에서 통이 굴러다니는 소리보다, 정리함 하나 사는 편이 마음이 고요해요.",
+      "cta": "쿠팡에서 트렁크 정리함 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-wiper",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "비 오는 날엔 시승기보다 와이퍼",
+      "copy": "앞이 잘 보여야 초록불이든 노란불이든 의미가 있어요.",
+      "cta": "쿠팡에서 와이퍼 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-vac",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "차량용 청소기, 과자 부스러기 전용",
+      "copy": "아이 뒷좌석 청소가 시승기보다 급한 날, 작은 청소기 하나면 충분해요.",
+      "cta": "쿠팡에서 차량용 청소기 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    },
+    {
+      "id": "cp-shade",
+      "type": "coupang",
+      "url": "https://link.coupang.com/a/hsdzLh1vB6",
+      "title": "햇빛가리개, 여름 실내를 한 박자 늦게",
+      "copy": "주차해 두고 온 핸들이 뜨겁지 않게, 가리개 하나 펼쳐 두는 정도면 돼요.",
+      "cta": "쿠팡에서 햇빛가리개 보기",
+      "disclosure": "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "source": "쿠팡 파트너스"
+    }
   ]
 }

@@ -6,6 +6,7 @@
 <title>{{SITE_NAME}} — {{TAGLINE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <meta name="keywords" content="{{KEYWORDS}}">
+<meta name="google-site-verification" content="{{GSC_TOKEN}}">
 <link rel="canonical" href="{{SITE_URL}}/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -39,11 +40,8 @@
   <section class="col" id="col-red" data-light="red"><h2><i class="dot red"></i>건너뛰어도 됨</h2><div class="list"></div><button class="more">더 보기</button></section>
 </main>
 
-<div class="wrap">{{RAW_AD1}}</div>
-
 <footer class="foot">
   <div class="wrap">
-    {{RAW_AD2}}
     <p><b>{{SITE_NAME}}</b> · 나두 — 나의 모든 일상을 AI와 함께 <span id="visits" class="visits" aria-label="방문자">👁</span></p>
     <p>AI(Gemini)가 자막을 읽어 요약하고 신호등으로 판정해요. 자막이 없으면 영상 앞부분이나 제목·설명으로 요약해요. 판정은 참고용이에요. 영상과 썸네일의 권리는 각 채널에 있어요.</p>
   </div>
@@ -55,7 +53,7 @@
   <div class="pl-body" id="pl-body"></div>
 </dialog>
 
-<script>window.__NS = "{{COUNTER_NS}}"; window.__HOST = "{{SITE_URL}}";</script>
+<script>window.__NS = "{{COUNTER_NS}}"; window.__HOST = "{{SITE_URL}}"; window.__HOME_ADS = {{RAW_HOME_ADS}};</script>
 <script src="/app.js" defer></script>
 </body>
 </html>

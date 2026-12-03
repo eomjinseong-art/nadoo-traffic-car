@@ -55,6 +55,43 @@
     $("#player").addEventListener("close", () => { $("#pl-iframe").src = "about:blank"; });
   }
 
+
+  function fillRedAds() {
+    const list = $("#col-red .list");
+    if (!list) return;
+    const empty = list.querySelector(".empty");
+    if (empty) empty.remove();
+    const target = Math.max(
+      $$("#col-green .list .card:not(.ad-card)").length,
+      $$("#col-yellow .list .card:not(.ad-card)").length
+    );
+    const real = $$("#col-red .list .card:not(.ad-card)").length;
+    const need = Math.max(0, target - real);
+    const haveAds = $$("#col-red .list .ad-card");
+    if (haveAds.length > need) {
+      haveAds.slice(need).forEach((el) => el.remove());
+      return;
+    }
+    const day = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" })).getDay();
+    const pool = (window.__HOME_ADS || []).filter((a) => a && a.url && (!a.days || a.days.map(String).includes(String(day))));
+    if (!pool.length) return;
+    for (let i = haveAds.length; i < need; i++) {
+      const a = pool[i % pool.length];
+      const el = document.createElement("a");
+      el.className = "card ad-card";
+      el.href = a.url;
+      el.target = "_blank";
+      el.rel = "sponsored noopener noreferrer nofollow";
+      el.setAttribute("aria-label", "광고: " + (a.title || ""));
+      el.innerHTML = `<div class="cb"><span class="ad-badge">광고</span><h3>${esc(a.title)}</h3>
+        <div class="meta">${esc(a.source || "광고")}</div>
+        <p class="reason">${esc(a.copy || "")}</p>
+        <p class="ad-cta">${esc(a.cta || "자세히 보기")} →</p>
+        ${a.disclosure ? `<p class="ad-disc">${esc(a.disclosure)}</p>` : ""}</div>`;
+      list.appendChild(el);
+    }
+  }
+
   async function loadChunk(light) {
     const n = state.page[light];
     const col = $(`#col-${light}`);
@@ -64,11 +101,11 @@
     try {
       const arr = await fetch(`/data/${light}-${n}.json`, { cache: "no-cache" }).then((r) => r.json());
       const list = $(".list", col);
-      if (!arr.length && n === 0) list.innerHTML = '<p class="empty">아직 이 색으로 판정된 영상이 없어요.</p>';
+      if (!arr.length && n === 0 && light !== "red") list.innerHTML = '<p class="empty">아직 이 색으로 판정된 영상이 없어요.</p>';
       arr.forEach((it) => list.appendChild(card(it)));
       state.page[light] = n + 1;
       more.hidden = state.page[light] >= state.meta.chunks[light];
-    } finally { more.disabled = false; }
+    } finally { more.disabled = false; fillRedAds(); }
   }
 
   const board = $("#board");
@@ -85,9 +122,11 @@
     }
     board.addEventListener("scroll", () => requestAnimationFrame(markTab), { passive: true });
     document.querySelectorAll(".more").forEach((b) => b.addEventListener("click", () => loadChunk(b.closest(".col").dataset.light)));
-    fetch("/data/meta.json", { cache: "no-cache" }).then((r) => r.json()).then((meta) => {
+    fetch("/data/meta.json", { cache: "no-cache" }).then((r) => r.json()).then(async (meta) => {
       state.meta = meta;
-      LIGHTS.forEach((L) => { const t = $(`#t-${L}`); if (t) t.textContent = meta.counts[L]; loadChunk(L); });
+      LIGHTS.forEach((L) => { const t = $(`#t-${L}`); if (t) t.textContent = meta.counts[L]; });
+      await Promise.all(LIGHTS.map((L) => loadChunk(L)));
+      fillRedAds();
       markTab();
     });
   }
