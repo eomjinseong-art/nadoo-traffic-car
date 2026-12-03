@@ -68,7 +68,7 @@ def build(items, state):
     if data.exists():
         shutil.rmtree(data)
     size = CFG["limits"]["chunkSize"]
-    slim = [{k: v for k, v in it.items() if k not in ("channelId", "addedAt")} for it in items]
+    slim = [{k: v for k, v in it.items() if k not in ("channelId", "addedAt", "upgradeTried")} for it in items]
     chunks, counts = {}, {}
     for L in LIGHTS:
         arr = [x for x in slim if x["light"] == L]

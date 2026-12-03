@@ -299,10 +299,10 @@ def main():
             parts = [{"text": base + "\n\n자막:\n" + txt}]
         else:
             stats["tErrors"][terr] = stats["tErrors"].get(terr, 0) + 1
-            can_video = (video_run < LIM["videoFallbackPerRun"] and day["videoCount"] < LIM["videoFallbackPerDay"] and 0 < dur <= LIM["videoMaxMinutes"] * 60)
+            can_video = (video_run < LIM["videoFallbackPerRun"] and day["videoCount"] < LIM["videoFallbackPerDay"] and dur <= LIM["videoMaxMinutes"] * 60)  # dur=0: watch 페이지가 막혀 길이를 모름 → 시도
             if can_video:
                 mode = "video"
-                clip = min(dur, LIM["videoClipSeconds"])
+                clip = min(dur, LIM["videoClipSeconds"]) if dur else LIM["videoClipSeconds"]
                 parts = [
                     {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={c['id']}"}, "video_metadata": {"start_offset": "0s", "end_offset": f"{clip}s", "fps": 0.2}},
                     {"text": prompt(c, "video") + f"\n\n설명:\n{desc[:1500]}"},
@@ -324,14 +324,14 @@ def main():
         if mode == "video":
             video_run += 1
             day["videoCount"] += 1
-            day["videoSec"] += min(dur, LIM["videoClipSeconds"])
+            day["videoSec"] += min(dur or LIM["videoClipSeconds"], LIM["videoClipSeconds"])
         r = clean(res)
         item = {
             "id": c["id"], "title": c["title"], "channel": c["channel"], "channelId": c["channelId"],
             "published": c["published"], "views": c["views"], "duration": dur,
             "thumb": f"https://i.ytimg.com/vi/{c['id']}/mqdefault.jpg",
             **r, "source": mode, "lowConfidence": mode == "meta",
-            "partial": mode == "video" and dur > LIM["videoClipSeconds"],
+            "partial": mode == "video" and (dur == 0 or dur > LIM["videoClipSeconds"]),
             "addedAt": NOW.isoformat(timespec="seconds"),
         }
         new.append(item)
@@ -341,6 +341,34 @@ def main():
         day["count"] += 1
         log(f"[{r['light']}/{mode}] {c['title'][:60]}")
         time.sleep(4.5)
+
+    # 1-b) 남은 영상 분석 한도로 '신뢰도 낮음' 요약을 영상 기반으로 다시 요약 (최신순)
+    upgraded = 0
+    for it in sorted(items, key=lambda x: x.get("published", ""), reverse=True):
+        if video_run >= LIM["videoFallbackPerRun"] or day["videoCount"] >= LIM["videoFallbackPerDay"]:
+            break
+        if not it.get("lowConfidence") or it.get("upgradeTried") or it.get("duration", 0) > LIM["videoMaxMinutes"] * 60:
+            continue
+        it["upgradeTried"] = True
+        clip = min(it.get("duration") or LIM["videoClipSeconds"], LIM["videoClipSeconds"])
+        res, gerr = gemini([
+            {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={it['id']}"}, "video_metadata": {"start_offset": "0s", "end_offset": f"{clip}s", "fps": 0.2}},
+            {"text": prompt(it, "video")},
+        ], key)
+        video_run += 1
+        day["videoCount"] += 1
+        if res is None:
+            log("upgrade fail", it["id"], gerr)
+            if gerr and gerr.startswith("HTTP 429"):
+                break
+            continue
+        day["videoSec"] += clip
+        it.update(clean(res))
+        it.update({"source": "video", "lowConfidence": False, "partial": (it.get("duration", 0) == 0 or it.get("duration", 0) > LIM["videoClipSeconds"])})
+        upgraded += 1
+        log(f"[upgrade {it['light']}] {it['title'][:60]}")
+        time.sleep(4.5)
+    stats["upgraded"] = upgraded
 
     # 2) 저장 + 보관
     items = new + items
